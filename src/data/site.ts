@@ -7,6 +7,9 @@ import type { StaticImageData } from "next/image";
 import kettleDesktop from "../../public/images/kettle-desktop.jpg";
 import kettlePhone from "../../public/images/kettle-phone.jpg";
 import kettlePhoneMenu from "../../public/images/kettle-phone-menu.jpg";
+import bahiDesktop from "../../public/images/bahi-desktop.jpg";
+import bahiPhone from "../../public/images/bahi-phone.jpg";
+import bahiPhoneRemind from "../../public/images/bahi-phone-remind.jpg";
 import adyaDesktop from "../../public/images/adya-desktop.jpg";
 import adyaPhone from "../../public/images/adya-phone.jpg";
 import adyaPhoneTimes from "../../public/images/adya-phone-times.jpg";
@@ -226,6 +229,7 @@ export const site: Site = {
         problem: "Making GST invoices eats up my evenings.",
         name: "A GST invoice maker",
         answer: "Enter the items once. The tax is worked out and you get a clean invoice to send.",
+        demo: { slug: "laal-bahi", label: "See the full demo" },
         tryIt: "invoice",
       },
       {
@@ -309,7 +313,7 @@ export const site: Site = {
       cgst: "CGST",
       sgst: "SGST",
       total: "Total",
-      note: "Shown for a sale within one state. The full version would handle other states too.",
+      note: "Shown for a sale within one state. The full demo handles other states too.",
     },
     cleanup: {
       intro: "Five untidy rows, with repeats. Press the button.",
@@ -488,6 +492,89 @@ export const site: Site = {
           },
         ],
         closing: "If you need logins, a dashboard or AI that works with your own information, tell me what it should do.",
+      },
+    },
+    {
+      slug: "laal-bahi",
+      name: "Laal Bahi",
+      kind: "GST invoices and payment reminders",
+      label: "Demo project for a made-up shop",
+      summary:
+        "An invoice book for a small handloom shop. It opens on who owes money, works out the GST, and writes the WhatsApp reminder for you. Try it: make an invoice, mark one as paid, or download the month for an accountant.",
+      liveUrl: "https://laal-bahi.vercel.app",
+      desktop: {
+        src: bahiDesktop,
+        alt: "Laal Bahi on a laptop: ₹76,839 to collect, above a list of unpaid invoices with red stubs for late ones and yellow for the rest",
+      },
+      phone: {
+        src: bahiPhone,
+        alt: "The same list of unpaid invoices on a phone, each with a button to send a reminder",
+      },
+      caseStudy: {
+        title: "GST invoices without the evening paperwork",
+        description: "How a small shop can make GST invoices, see who owes money and send reminders on WhatsApp.",
+        notice:
+          "This is a demo project. The shop, Mithu & Daughters, and all its customers are made up. Anything you type stays in your own browser.",
+        intro:
+          "A small shop sells all day and does its paperwork at night. Each invoice means working out the tax, finding the next number and typing the same details again. Then someone has to remember who hasn’t paid, and find a polite way to ask.",
+        sidePhoto: {
+          src: bahiPhoneRemind,
+          alt: "Writing a reminder on a phone, with a choice of friendly, firm or Hindi and a button to open WhatsApp",
+        },
+        sections: [
+          {
+            heading: "It opens on who owes you money",
+            paragraphs: [
+              "The first screen shows the total to collect, how much of it is late, and the oldest unpaid bill first.",
+            ],
+          },
+          {
+            heading: "What it does for the shop",
+            points: [
+              {
+                title: "Tax that works itself out",
+                text: "Pick the customer’s state and it chooses between CGST and SGST, or IGST. One invoice can mix rates, and prices can already include GST.",
+              },
+              {
+                title: "Reminders already written",
+                text: "Choose friendly, firm or Hindi and change the words if you like. It opens in WhatsApp, and nothing goes out until you press send.",
+              },
+              {
+                title: "Mistakes caught early",
+                text: "It spots a mistyped GSTIN, a repeated invoice number, or an address missing from a large sale.",
+              },
+              {
+                title: "One file for the accountant",
+                text: "Pick a month and download the figures for Excel.",
+              },
+            ],
+          },
+          {
+            heading: "Why it looks this way",
+            paragraphs: [
+              "Many Indian shops kept their accounts in a bahi, a red cloth book with white stitching, beside a bill book with coloured copies. The app borrows both. Late bills have red stubs, waiting ones are yellow, and paid invoices get a rubber stamp.",
+            ],
+          },
+          {
+            heading: "What a real version would add",
+            paragraphs: [
+              "A login, a shared database so several people can use it, backups, and whatever your accountant needs, such as credit notes or part payments. Your accountant should check the tax settings before the first real invoice.",
+            ],
+          },
+        ],
+        scores: {
+          heading: "Quick to load",
+          intro: "Scores out of 100 from Lighthouse, Google’s free website test.",
+          columns: ["Test", "Phone", "Laptop"],
+          rows: [
+            ["Speed", 93, 100],
+            ["Accessibility", 100, 100],
+            ["Best practices", 100, 100],
+            ["Search engine basics", 100, 100],
+          ],
+          note: "First screen, measured on 16 December 2026. Phone speed is the middle of five runs, which ranged from 82 to 96.",
+        },
+        closing: "The same idea works for quotations, delivery notes, job cards or any paperwork you fill in again and again.",
       },
     },
     {

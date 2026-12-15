@@ -39,7 +39,8 @@ The Vercel project `headscratch` is not connected to GitHub, so pushes do not de
 
 | Page | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Home | 93 | 100 | 100 | 100 |
+| Home | 97 | 100 | 100 | 100 |
 | Therapy with Dr. Adya | 99 | 100 | 100 | 100 |
 | Mergyn | 99 | 100 | 100 | 100 |
+| Laal Bahi | 97 | 100 | 100 | 100 |
 | Kettle & Crumb | 97 | 100 | 100 | 100 |

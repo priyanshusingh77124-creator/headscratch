@@ -2,7 +2,7 @@
 
 **Live site:** [headscratch.vercel.app](https://headscratch.vercel.app)
 
-> **This is my own site, not client work.** HeadScratch is the name I freelance under. It shows one real project (a psychologist’s booking site), my own product (Mergyn) and a demo for a made-up café (Kettle & Crumb).
+> **This is my own site, not client work.** HeadScratch is the name I freelance under. It shows one real project (a psychologist’s booking site), my own product (Mergyn) and two demos for made-up businesses: a GST invoice book (Laal Bahi) and a café site (Kettle & Crumb).
 
 ## The idea
 
