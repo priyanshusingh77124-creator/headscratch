@@ -37,6 +37,16 @@ body {
   outline-color: var(--color-marker);
 }
 
+/* Sections land below the sticky navbar when jumped to */
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
+/* Keep the floating button off the small tools while someone is using one */
+body:has(details :focus) .floating-contact {
+  visibility: hidden;
+}
+
 /* Highlighter stroke behind the answer to each problem */
 .marker {
   background: linear-gradient(var(--color-marker), var(--color-marker)) 0 72% / 100% 58% no-repeat;

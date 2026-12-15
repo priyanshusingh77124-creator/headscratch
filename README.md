@@ -24,6 +24,8 @@ Everything on the site is in `src/data/site.ts`.
 - **Contacts:** `contact.whatsapp` (with country code), `contact.email` and `contact.profiles`. Anything left empty is not shown.
 - **New project:** add it to `projects` with screenshots in `public/images/`, then set `demo` on the matching service. Its case study page is created automatically at `/work/<slug>`.
 
+- **Small tools:** the wording, prices and example rows for the "Try a small version" tools are in `tries`.
+
 ## Deploy
 
 ```bash

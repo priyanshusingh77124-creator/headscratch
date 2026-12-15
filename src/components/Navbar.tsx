@@ -3,10 +3,10 @@ import { site } from "@/data/site";
 
 export function Navbar() {
   return (
-    <header>
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:px-8 sm:py-5"
+        className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 px-5 py-1.5 sm:px-8 sm:py-2.5"
       >
         <Link href="/" className="py-2 text-xl font-bold text-ink sm:text-2xl">
           {site.name}

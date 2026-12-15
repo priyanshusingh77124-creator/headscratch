@@ -7,7 +7,7 @@ Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-busi
 
 ## Stack
 - Next.js 16 (App Router, TypeScript, Turbopack), Tailwind CSS v4 (tokens in `@theme` in `src/app/globals.css`)
-- No client components, database or CMS. Deployed on Vercel.
+- No database or CMS. No animation or UI libraries. Client components only where something is interactive: the small tools in `src/components/tries/`, `MessageBuilder` and `FloatingContact`. Deployed on Vercel.
 - Read `node_modules/next/dist/docs/` before using a Next API.
 
 ## Pages
@@ -29,6 +29,7 @@ The rough-work margin of an Indian exam sheet: ballpoint on cool white paper, a 
 
 - **Type:** Familjen Grotesk for everything, 700 for headings. (Atkinson Hyperlegible was tried and dropped: its slashed zeros make prices look like code.)
 - **Signature:** the hero scribble that untangles into a straight line. It draws once on load and is the only animation. Keep everything else quiet.
+- **Small tools:** each service without a full demo has a small working version (`tryIt` in `site.ts`). They run in the browser, really compute their result, send nothing anywhere, and say they are pretend. Never fake a result.
 - Services are problem and worked answer either side of the margin rule. No card grids, no all-caps labels, no arrows on links.
 
 ## Rules

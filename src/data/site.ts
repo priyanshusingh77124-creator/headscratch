@@ -18,6 +18,8 @@ export type Service = {
   answer: string;
   /** Slug of a finished project in `projects`. Leave out until its demo is live. */
   demo?: string;
+  /** Small working version shown under the answer. Copy for each is in `tries`. */
+  tryIt?: "booking" | "chat" | "invoice" | "cleanup" | "expenses";
 };
 
 export type Project = {
@@ -65,12 +67,75 @@ export type Site = {
     /** One sentence per line on wider screens */
     headline: string[];
     intro: string; whatsappCta: string; contactCta: string; workCta: string };
-  services: { heading: string; intro: string; demoLabel: string; noDemoLabel: string; items: Service[] };
+  services: { heading: string; intro: string; demoLabel: string; tryLabel: string; items: Service[] };
+  /** Copy for the small working versions in the services section */
+  tries: {
+    booking: {
+      intro: string;
+      legend: string;
+      slots: { time: string; taken?: boolean }[];
+      takenLabel: string;
+      book: string;
+      booked: string;
+      again: string;
+    };
+    chat: { intro: string; greeting: string; pick: string; questions: { ask: string; answer: string }[] };
+    invoice: {
+      intro: string;
+      itemLabel: string;
+      item: string;
+      amountLabel: string;
+      amount: string;
+      rateLabel: string;
+      rates: number[];
+      defaultRate: number;
+      before: string;
+      cgst: string;
+      sgst: string;
+      total: string;
+      note: string;
+    };
+    cleanup: {
+      intro: string;
+      columns: [string, string, string];
+      rows: [string, string, string][];
+      clean: string;
+      reset: string;
+      result: string;
+    };
+    expenses: {
+      intro: string;
+      inputLabel: string;
+      example: string;
+      send: string;
+      saved: string;
+      total: string;
+      help: string;
+    };
+  };
   work: { heading: string; intro: string; demoLabel: string; liveLabel: string; caseStudyLabel: string };
   projects: Project[];
   process: { heading: string; steps: { title: string; text: string }[] };
   about: { heading: string; paragraphs: string[] };
-  contactSection: { heading: string; intro: string; whatsappLabel: string; emailLabel: string; profilesLabel: string };
+  contactSection: {
+    heading: string;
+    intro: string;
+    whatsappLabel: string;
+    emailLabel: string;
+    profilesLabel: string;
+    pickLabel: string;
+    otherLabel: string;
+    businessLabel: string;
+    businessHint: string;
+    previewLabel: string;
+    /** {service} and {business} are filled in automatically */
+    messageNeed: string;
+    messageOther: string;
+    messageBusiness: string;
+    copyEmail: string;
+    copied: string;
+  };
+  floatingCta: string;
   caseStudyPage: { back: string; closingHeading: string; closingText: string };
   notFound: { heading: string; text: string; link: string };
   footer: string;
@@ -109,9 +174,9 @@ export const site: Site = {
 
   services: {
     heading: "Which one sounds like you?",
-    intro: "Problems small businesses run into, and what I’d build for each.",
+    intro: "Problems small businesses run into, and what I’d build for each. Try the small versions right here.",
     demoLabel: "See the demo",
-    noDemoLabel: "Demo coming later",
+    tryLabel: "Try a small version",
     items: [
       {
         problem: "People look us up and find nothing but an old Facebook page.",
@@ -123,28 +188,103 @@ export const site: Site = {
         problem: "The phone rings all day with people asking for a slot.",
         name: "Online booking",
         answer: "Customers see which times are free and book one themselves, even after you’ve closed.",
+        tryIt: "booking",
       },
       {
         problem: "I type out the same ten answers every single day.",
         name: "A question-answering chatbot",
         answer: "It replies to the usual questions using your own information, and passes the rest on to you.",
+        tryIt: "chat",
       },
       {
         problem: "Making GST invoices eats up my evenings.",
         name: "A GST invoice maker",
         answer: "Enter the items once. The tax is worked out and you get a clean invoice to send.",
+        tryIt: "invoice",
       },
       {
         problem: "Our spreadsheet is a mess, and I check rival prices by hand.",
         name: "Spreadsheet clean-up and price tracking",
         answer: "Duplicates and broken rows get fixed, and prices are checked for you on a schedule.",
+        tryIt: "cleanup",
       },
       {
         problem: "I never write expenses down until it’s too late.",
         name: "A Telegram bot",
         answer: "Send a quick message like “diesel 800” and it’s recorded and added up for you.",
+        tryIt: "expenses",
       },
     ],
+  },
+
+  tries: {
+    booking: {
+      intro: "A pretend clinic, tomorrow morning. Pick a time.",
+      legend: "Times tomorrow",
+      slots: [
+        { time: "10:00" },
+        { time: "10:30", taken: true },
+        { time: "11:00" },
+        { time: "11:30" },
+        { time: "12:00", taken: true },
+        { time: "12:30" },
+      ],
+      takenLabel: "taken",
+      book: "Book this time",
+      booked: "Booked for {time} tomorrow. In a real one, you’d both get a message and nobody else could take this slot.",
+      again: "Start again",
+    },
+    chat: {
+      intro: "A pretend salon’s chatbot. Ask it something.",
+      greeting: "Hi! What would you like to know?",
+      pick: "Questions to ask",
+      questions: [
+        { ask: "Are you open on Sunday?", answer: "Yes, 10 am to 6 pm on Sundays. We’re closed on Tuesdays." },
+        { ask: "How much is a haircut?", answer: "Haircuts start at ₹250. Adding a wash is ₹100 more." },
+        {
+          ask: "Can you do bridal make-up in Nashik?",
+          answer: "I’m not sure about that one, so I’ve passed it to the owner. They’ll reply to you here.",
+        },
+      ],
+    },
+    invoice: {
+      intro: "Change the amount and the tax works itself out.",
+      itemLabel: "Item",
+      item: "Cotton kurta",
+      amountLabel: "Price before tax (₹)",
+      amount: "1200",
+      rateLabel: "GST rate",
+      rates: [5, 18, 40],
+      defaultRate: 5,
+      before: "Before tax",
+      cgst: "CGST",
+      sgst: "SGST",
+      total: "Total",
+      note: "Shown for a sale within one state. The full version would handle other states too.",
+    },
+    cleanup: {
+      intro: "Five untidy rows, with repeats. Press the button.",
+      columns: ["Customer", "City", "Amount"],
+      rows: [
+        ["ravi traders", "PUNE", "1200"],
+        ["Ravi Traders ", "pune", "₹1,200"],
+        ["MEENA STORES", " mumbai", "Rs 850"],
+        ["Meena stores", "Mumbai", "850/-"],
+        ["shah & sons", "nashik ", "2,400"],
+      ],
+      clean: "Clean it up",
+      reset: "Make it messy again",
+      result: "{before} rows became {after}. Repeats are gone and everything is written the same way.",
+    },
+    expenses: {
+      intro: "Type what you spent, like you would in a chat.",
+      inputLabel: "Your message",
+      example: "diesel 800",
+      send: "Send",
+      saved: "Saved: {item}, {amount}",
+      total: "Total so far: {amount}",
+      help: "Add a number so I know how much, like “diesel 800”.",
+    },
   },
 
   work: {
@@ -262,11 +402,23 @@ export const site: Site = {
 
   contactSection: {
     heading: "So, what’s the head-scratcher?",
-    intro: "You don’t need a brief or the right technical words. Two lines about what’s bothering you is plenty.",
+    intro: "Pick what’s closest and I’ll start the message for you. You can change it before you send it.",
     whatsappLabel: "Message me on WhatsApp",
     emailLabel: "Email me",
     profilesLabel: "Find me elsewhere",
+    pickLabel: "What do you need help with?",
+    otherLabel: "Something else",
+    businessLabel: "What’s your business?",
+    businessHint: "Optional, for example: a bakery in Thane",
+    previewLabel: "Your message",
+    messageNeed: "Hi Priyanshu! I’d like to talk about: {service}.",
+    messageOther: "Hi Priyanshu! I have a problem I’d like help with.",
+    messageBusiness: " My business: {business}.",
+    copyEmail: "Copy email address",
+    copied: "Copied",
   },
+
+  floatingCta: "WhatsApp me",
 
   caseStudyPage: {
     back: "Back to all work",

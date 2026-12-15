@@ -6,7 +6,7 @@ import { Scribble } from "./Scribble";
 export function Hero() {
   const { hero } = site;
   return (
-    <section className="mx-auto max-w-6xl px-5 pt-6 pb-20 sm:px-8 sm:pt-10 sm:pb-28">
+    <section data-has-contact className="mx-auto max-w-6xl px-5 pt-6 pb-20 sm:px-8 sm:pt-10 sm:pb-28">
       <h1 className="text-[2.75rem] leading-[1.02] font-bold tracking-[-0.02em] text-balance sm:text-6xl lg:text-[5.5rem]">
         {hero.headline.map((sentence) => (
           <span key={sentence} className="sm:block">

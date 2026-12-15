@@ -11,9 +11,10 @@ Most small-business owners don't go looking for "a web application". They have a
 ## What it does
 
 - **Speaks plainly.** Each service is one everyday problem next to what I'd build to fix it.
+- **Lets people try things.** Five services have a small working version on the page: book a slot, ask a chatbot, work out GST, tidy a messy list, log an expense.
 - **Shows real work.** The finished demo can be opened and tried on a phone, and has its own case study.
-- **Is honest about what's ready.** Services without a demo say so, and demo work is labelled as demo work.
-- **Makes contact easy.** WhatsApp opens with the message already started, and email is there for anyone who prefers it.
+- **Is honest about what's ready.** The small versions say they are pretend, and demo work is labelled as demo work.
+- **Makes contact easy.** Pick a problem and the site writes the first message, ready to send on WhatsApp or by email.
 
 ## How it looks, and why
 

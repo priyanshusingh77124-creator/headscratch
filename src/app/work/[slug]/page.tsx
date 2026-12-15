@@ -107,7 +107,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           />
         </div>
       </article>
-      <section className="border-t border-rule bg-white">
+      <section data-has-contact className="border-t border-rule bg-white">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
           <h2 className={h2}>{site.caseStudyPage.closingHeading}</h2>
           <p className="mt-3 mb-6 max-w-[56ch] text-pretty">{site.caseStudyPage.closingText}</p>
