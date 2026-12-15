@@ -91,9 +91,9 @@ export const site: Site = {
   ],
 
   contact: {
-    whatsapp: "",
+    whatsapp: "+91 95558 95510",
     whatsappMessage: "Hi Priyanshu! Here’s what I need help with:",
-    email: "",
+    email: "headnscratcher@gmail.com",
     emailSubject: "A problem for HeadScratch",
     profiles: [],
   },
