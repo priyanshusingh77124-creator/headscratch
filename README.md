@@ -39,5 +39,7 @@ The Vercel project `headscratch` is not connected to GitHub, so pushes do not de
 
 | Page | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Home | 100 | 100 | 100 | 100 |
-| Case study | 91 to 98 (four runs) | 100 | 100 | 100 |
+| Home | 93 | 100 | 100 | 100 |
+| Therapy with Dr. Adya | 99 | 100 | 100 | 100 |
+| Mergyn | 99 | 100 | 100 | 100 |
+| Kettle & Crumb | 97 | 100 | 100 | 100 |
