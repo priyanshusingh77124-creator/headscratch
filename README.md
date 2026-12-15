@@ -22,8 +22,9 @@ npm run dev
 Everything on the site is in `src/data/site.ts`.
 
 - **Contacts:** `contact.whatsapp` (with country code), `contact.email` and `contact.profiles`. Anything left empty is not shown.
-- **New project:** add it to `projects` with screenshots in `public/images/`, then set `demo` on the matching service. Its case study page is created automatically at `/work/<slug>`.
+- **New project:** add it to `projects` with screenshots in `public/images/`, set its `label` (demo, real or own product), then set `demo` on the matching service. `scores` is optional. Its case study page is created automatically at `/work/<slug>`.
 
+- **Prices:** the "from" prices and what affects them are in `pricing`. Extras for existing websites are in `addOns`.
 - **Small tools:** the wording, prices and example rows for the "Try a small version" tools are in `tries`.
 
 ## Deploy

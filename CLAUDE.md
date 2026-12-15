@@ -3,7 +3,7 @@
 # HeadScratch (portfolio)
 
 ## Goal
-Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-business owners into WhatsApp or email enquiries. Every demo project links back here. Unlike the demos, this is a real business site: real contact details only, never placeholders.
+Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-business owners into WhatsApp or email enquiries. It shows real projects as well as demos. Every demo project links back here. Unlike the demos, this is a real business site: real contact details only, never placeholders.
 
 ## Stack
 - Next.js 16 (App Router, TypeScript, Turbopack), Tailwind CSS v4 (tokens in `@theme` in `src/app/globals.css`)
@@ -11,7 +11,7 @@ Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-busi
 - Read `node_modules/next/dist/docs/` before using a Next API.
 
 ## Pages
-- `/`: hero, services, work, how it goes, contact and about
+- `/`: hero, services, add-ons for existing sites, work, prices, how it goes, contact and about
 - `/work/[slug]`: one case study per entry in `projects`
 
 ## Design direction: "rough work"
@@ -34,7 +34,8 @@ The rough-work margin of an Indian exam sheet: ballpoint on cool white paper, a 
 
 ## Rules
 - **All editable content lives in `src/data/site.ts`.** Empty contacts and profiles are not shown.
-- **Honesty:** no invented clients, testimonials, numbers or prices. Demo work is labelled as demo work. A service gets a `demo` slug only when that project is live.
+- **Honesty:** no invented clients, testimonials, numbers or prices. Prices are Priyanshu’s own "from" prices. Every project has a `label` saying whether it is a demo, a real project or Priyanshu’s own product. A service gets a `demo` only when that project is live.
+- **Real clients:** show public pages only, never client data or reviews, and only with their permission.
 - When a demo ships: add it to `projects`, set `demo` on its service, add screenshots to `public/images/`.
 - Mobile-first, Lighthouse 90+ on mobile, WCAG AA, one h1 per page.
 - After every UI change: Playwright screenshots at 375, 768 and 1440 px, reviewed before calling a step done. Full-page captures restart the scribble, so check the hero in a normal viewport capture.

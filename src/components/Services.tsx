@@ -27,10 +27,10 @@ export function Services() {
                 <p className="mt-2 max-w-[52ch] text-pretty">{s.answer}</p>
                 {s.demo && (
                   <Link
-                    href={`/work/${s.demo}`}
+                    href={`/work/${s.demo.slug}`}
                     className="mt-2 inline-block py-1 font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-night"
                   >
-                    {services.demoLabel}
+                    {s.demo.label}
                     <span className="sr-only">: {s.name}</span>
                   </Link>
                 )}

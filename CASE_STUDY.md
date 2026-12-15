@@ -2,7 +2,7 @@
 
 **Live site:** [headscratch.vercel.app](https://headscratch.vercel.app)
 
-> **This is my own site, not client work.** HeadScratch is the name I freelance under. The café shown on it, Kettle & Crumb, is a demo for a made-up business.
+> **This is my own site, not client work.** HeadScratch is the name I freelance under. It shows one real project (a psychologist’s booking site), my own product (Mergyn) and a demo for a made-up café (Kettle & Crumb).
 
 ## The idea
 
@@ -12,7 +12,9 @@ Most small-business owners don't go looking for "a web application". They have a
 
 - **Speaks plainly.** Each service is one everyday problem next to what I'd build to fix it.
 - **Lets people try things.** Five services have a small working version on the page: book a slot, ask a chatbot, work out GST, tidy a messy list, log an expense.
-- **Shows real work.** The finished demo can be opened and tried on a phone, and has its own case study.
+- **Shows finished work.** Each project can be opened on a phone and has its own case study.
+- **Is upfront about price.** Starting prices are on the page, with what makes a job cost more.
+- **Helps people who already have a site.** A plain list covers what can be added to it.
 - **Is honest about what's ready.** The small versions say they are pretend, and demo work is labelled as demo work.
 - **Makes contact easy.** Pick a problem and the site writes the first message, ready to send on WhatsApp or by email.
 

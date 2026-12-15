@@ -13,7 +13,7 @@ export function Navbar() {
         </Link>
         <ul className="-mr-2 flex sm:gap-4">
           {site.nav.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className={link.wideOnly ? "hidden sm:block" : undefined}>
               <Link
                 href={link.href}
                 className="block px-2 py-2.5 text-base decoration-2 underline-offset-4 hover:underline sm:text-lg"

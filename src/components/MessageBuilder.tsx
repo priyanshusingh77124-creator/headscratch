@@ -34,7 +34,7 @@ export function MessageBuilder() {
       <fieldset>
         <legend className="font-bold">{c.pickLabel}</legend>
         <div className="mt-3 flex flex-wrap gap-2">
-          {[...site.services.items.map((s) => s.name), ""].map((name) => (
+          {[...site.services.items.map((s) => s.name), ...c.extraOptions, ""].map((name) => (
             <label
               key={name}
               className="cursor-pointer rounded-lg px-3.5 py-2.5 text-base leading-snug ring-1 ring-pencil ring-inset hover:bg-paper has-checked:bg-marker has-checked:font-semibold has-checked:ring-2 has-checked:ring-night has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink"

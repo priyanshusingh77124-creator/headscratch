@@ -7,8 +7,19 @@ import type { StaticImageData } from "next/image";
 import kettleDesktop from "../../public/images/kettle-desktop.jpg";
 import kettlePhone from "../../public/images/kettle-phone.jpg";
 import kettlePhoneMenu from "../../public/images/kettle-phone-menu.jpg";
+import adyaDesktop from "../../public/images/adya-desktop.jpg";
+import adyaPhone from "../../public/images/adya-phone.jpg";
+import adyaPhoneTimes from "../../public/images/adya-phone-times.jpg";
+import mergynDesktop from "../../public/images/mergyn-desktop.jpg";
+import mergynPhone from "../../public/images/mergyn-phone.jpg";
+import mergynPhoneReview from "../../public/images/mergyn-phone-review.jpg";
 
-export type NavLink = { label: string; href: string };
+export type NavLink = {
+  label: string;
+  href: string;
+  /** Left out of the menu on phones, where space is tight */
+  wideOnly?: boolean;
+};
 export type Photo = { src: StaticImageData; alt: string };
 
 export type Service = {
@@ -16,8 +27,8 @@ export type Service = {
   problem: string;
   name: string;
   answer: string;
-  /** Slug of a finished project in `projects`. Leave out until its demo is live. */
-  demo?: string;
+  /** A finished project in `projects` and the words that link to it. Leave out until it is live. */
+  demo?: { slug: string; label: string };
   /** Small working version shown under the answer. Copy for each is in `tries`. */
   tryIt?: "booking" | "chat" | "invoice" | "cleanup" | "expenses";
 };
@@ -26,6 +37,8 @@ export type Project = {
   slug: string;
   name: string;
   kind: string;
+  /** Says plainly whether this is a demo, a real project or my own product */
+  label: string;
   summary: string;
   liveUrl: string;
   desktop: Photo;
@@ -33,17 +46,18 @@ export type Project = {
   caseStudy: {
     title: string;
     description: string;
-    demoNotice: string;
+    notice: string;
     intro: string;
-    phoneMenu: Photo;
+    sidePhoto: Photo;
     sections: { heading: string; paragraphs?: string[]; points?: { title: string; text: string }[] }[];
-    scores: {
+    scores?: {
       heading: string;
       intro: string;
       columns: [string, string, string];
       rows: [string, number, number][];
       note: string;
     };
+    closing: string;
   };
 };
 
@@ -67,7 +81,8 @@ export type Site = {
     /** One sentence per line on wider screens */
     headline: string[];
     intro: string; whatsappCta: string; contactCta: string; workCta: string };
-  services: { heading: string; intro: string; demoLabel: string; tryLabel: string; items: Service[] };
+  services: { heading: string; intro: string; tryLabel: string; items: Service[] };
+  addOns: { heading: string; intro: string; items: { name: string; text: string }[]; note: string };
   /** Copy for the small working versions in the services section */
   tries: {
     booking: {
@@ -113,8 +128,16 @@ export type Site = {
       help: string;
     };
   };
-  work: { heading: string; intro: string; demoLabel: string; liveLabel: string; caseStudyLabel: string };
+  work: { heading: string; intro: string; liveLabel: string; caseStudyLabel: string };
   projects: Project[];
+  pricing: {
+    heading: string;
+    intro: string;
+    from: string;
+    /** "From" prices in rupees */
+    tiers: { name: string; examples: string; price: number }[];
+    lists: { heading: string; items: string[] }[];
+  };
   process: { heading: string; steps: { title: string; text: string }[] };
   about: { heading: string; paragraphs: string[] };
   contactSection: {
@@ -124,6 +147,8 @@ export type Site = {
     emailLabel: string;
     profilesLabel: string;
     pickLabel: string;
+    /** Choices besides the services */
+    extraOptions: string[];
     otherLabel: string;
     businessLabel: string;
     businessHint: string;
@@ -136,7 +161,7 @@ export type Site = {
     copied: string;
   };
   floatingCta: string;
-  caseStudyPage: { back: string; closingHeading: string; closingText: string };
+  caseStudyPage: { back: string; closingHeading: string };
   notFound: { heading: string; text: string; link: string };
   footer: string;
 };
@@ -145,13 +170,14 @@ export const site: Site = {
   name: "HeadScratch",
   descriptor: "Websites and simple tools for small businesses",
   description:
-    "Websites, online booking, FAQ chatbots, GST invoices, spreadsheet clean-up and Telegram bots for small businesses, built by Priyanshu.",
+    "Websites, online booking, chatbots, GST invoices and custom web apps for small businesses, with clear starting prices. Built by Priyanshu.",
   skipLink: "Skip to content",
   newTab: "(opens in a new tab)",
 
   nav: [
-    { label: "Services", href: "/#services" },
+    { label: "Services", href: "/#services", wideOnly: true },
     { label: "Work", href: "/#work" },
+    { label: "Prices", href: "/#prices" },
     { label: "Contact", href: "/#contact" },
   ],
 
@@ -169,25 +195,25 @@ export const site: Site = {
       "I’m Priyanshu. I build websites and simple tools for cafés, clinics, shops and other small businesses.",
     whatsappCta: "Message me on WhatsApp",
     contactCta: "Get in touch",
-    workCta: "See a finished site",
+    workCta: "See finished work",
   },
 
   services: {
     heading: "Which one sounds like you?",
     intro: "Problems small businesses run into, and what I’d build for each. Try the small versions right here.",
-    demoLabel: "See the demo",
     tryLabel: "Try a small version",
     items: [
       {
         problem: "People look us up and find nothing but an old Facebook page.",
         name: "A website",
         answer: "A fast page with your prices, hours, directions and a WhatsApp button, made for phones first.",
-        demo: "kettle-and-crumb",
+        demo: { slug: "kettle-and-crumb", label: "See the café demo" },
       },
       {
         problem: "The phone rings all day with people asking for a slot.",
         name: "Online booking",
         answer: "Customers see which times are free and book one themselves, even after you’ve closed.",
+        demo: { slug: "therapy-with-dr-adya", label: "See a real one" },
         tryIt: "booking",
       },
       {
@@ -214,7 +240,30 @@ export const site: Site = {
         answer: "Send a quick message like “diesel 800” and it’s recorded and added up for you.",
         tryIt: "expenses",
       },
+      {
+        problem: "What we need doesn’t exist yet.",
+        name: "A custom web app",
+        answer: "Logins, dashboards and AI features, built around the way you already work.",
+        demo: { slug: "mergyn", label: "See one I built" },
+      },
     ],
+  },
+
+  addOns: {
+    heading: "Already have a website? Keep it.",
+    intro: "I can add one useful thing to the site you have, without starting again.",
+    items: [
+      { name: "WhatsApp button or enquiry form", text: "Visitors reach you in one tap." },
+      { name: "Online booking", text: "A booking page that matches your site." },
+      { name: "WhatsApp ordering", text: "Customers fill a basket and the order arrives as a message." },
+      { name: "Chatbot", text: "Answers the usual questions from your own information." },
+      { name: "Online payments", text: "Take UPI and cards on your site." },
+      { name: "Speed and phone fixes", text: "Pages that load quickly and fit a small screen." },
+      { name: "Google Business Profile", text: "Your hours, photos and directions set up on Google Maps." },
+      { name: "Automatic busywork", text: "Form entries go into a spreadsheet, and reminders send themselves." },
+      { name: "Monthly care", text: "Updates, backups and small changes, so the site doesn’t go stale." },
+    ],
+    note: "What’s possible depends on how your site was made. Send me the link and I’ll tell you.",
   },
 
   tries: {
@@ -288,18 +337,164 @@ export const site: Site = {
   },
 
   work: {
-    heading: "A finished one to try",
-    intro: "Open it on your phone. That’s where most of your customers will be.",
-    demoLabel: "Demo project for a made-up café",
+    heading: "Finished work to try",
+    intro: "Open them on your phone. That’s where most of your customers will be.",
     liveLabel: "Open the live site",
     caseStudyLabel: "Read the case study",
   },
 
   projects: [
     {
+      slug: "therapy-with-dr-adya",
+      name: "Therapy with Dr. Adya",
+      kind: "Website and online booking",
+      label: "Real project for a psychologist",
+      summary:
+        "A site for a psychologist’s practice, with booking built in. Clients pick a type of session, choose a free day and time, and pay online. The practice can change its own words, prices and photos without calling me.",
+      liveUrl: "https://www.therapywithdradya.com",
+      desktop: {
+        src: adyaDesktop,
+        alt: "The booking page on a laptop: four steps across the top, and session types with their length and price",
+      },
+      phone: {
+        src: adyaPhone,
+        alt: "The sessions page on a phone, showing a 30-minute session for ₹1,000 with a button to book it",
+      },
+      caseStudy: {
+        title: "Online booking for a psychologist",
+        description: "How a psychologist’s website lets clients choose a session, pick a time and pay online.",
+        notice: "This is a real practice. Therapy is private, so everything shown here comes from the site’s public pages.",
+        intro:
+          "Someone looking for a therapist may have taken weeks to get this far. The site has to feel calm, answer their questions, and let them book without having to phone anyone.",
+        sidePhoto: {
+          src: adyaPhoneTimes,
+          alt: "Choosing a day and a start time on a phone, with days in a row and half-hour times below",
+        },
+        sections: [
+          {
+            heading: "Booking in four steps",
+            paragraphs: [
+              "Choose a session, choose a time, add your details, confirm and pay. The price and length of each session are shown at the first step, so nothing comes as a surprise.",
+            ],
+          },
+          {
+            heading: "What it does for the practice",
+            points: [
+              {
+                title: "One client per slot",
+                text: "A time is held while someone pays, and the system is built to refuse a second booking for it. If they give up, the time becomes free again.",
+              },
+              {
+                title: "Breathing space between sessions",
+                text: "Fifteen minutes are kept clear after every appointment. Times outside working hours aren’t offered.",
+              },
+              {
+                title: "Payment with the booking",
+                text: "The fee is paid online through Razorpay as the last step, so there’s no chasing afterwards.",
+              },
+              {
+                title: "Changes without a developer",
+                text: "A private admin page covers the words, prices, photos, events and reviews.",
+              },
+            ],
+          },
+          {
+            heading: "Care with a sensitive subject",
+            paragraphs: [
+              "The booking page says clearly that the practice doesn’t handle emergencies, and gives the numbers that do. Privacy and cancellation terms are in plain language and easy to find.",
+            ],
+          },
+        ],
+        scores: {
+          heading: "Quick to load",
+          intro: "Scores out of 100 from Lighthouse, Google’s free website test.",
+          columns: ["Test", "Phone", "Laptop"],
+          rows: [
+            ["Speed", 98, 100],
+            ["Accessibility", 100, 100],
+            ["Best practices", 100, 100],
+            ["Search engine basics", 100, 100],
+          ],
+          note: "Home page, measured on 16 December 2026. Phone speed is the middle of five runs, which ranged from 72 to 99.",
+        },
+        closing:
+          "The same kind of booking works for a clinic, salon, tutor, consultant or anyone who sells their time.",
+      },
+    },
+    {
+      slug: "mergyn",
+      name: "Mergyn",
+      kind: "Learning platform with AI feedback",
+      label: "My own product",
+      summary:
+        "A place to learn web development by building real projects. Learners send in their code, get it scored with written feedback, and take on real problems from open-source projects. It shows what I can do when a job needs logins, dashboards and AI.",
+      liveUrl: "https://mergyn.vercel.app",
+      desktop: {
+        src: mergynDesktop,
+        alt: "Mergyn’s home page on a laptop, with the headline “Build Real Skills. Prove Them Publicly.” above a sample code review",
+      },
+      phone: {
+        src: mergynPhone,
+        alt: "The same Mergyn home page on a phone",
+      },
+      caseStudy: {
+        title: "Mergyn, a place to learn by building",
+        description: "A learning platform with scored projects, AI feedback and a guide to any GitHub project.",
+        notice:
+          "This is my own product, not client work. The scores in the pictures are samples, and you need an account to see past the home page.",
+        intro:
+          "Watching tutorials feels like progress until you have to build something. Mergyn gives learners projects to build, then tells them what’s good and what to fix.",
+        sidePhoto: {
+          src: mergynPhoneReview,
+          alt: "A sample review on a phone, with scores for code quality, architecture, readability, requirements and originality",
+        },
+        sections: [
+          {
+            heading: "What’s inside",
+            points: [
+              {
+                title: "Projects in order",
+                text: "Learning tracks go from easy to hard, with the resources needed for each step.",
+              },
+              {
+                title: "Feedback on every project",
+                text: "Automatic checks measure the code itself, then AI reviews it. Learners get five scores and a written explanation.",
+              },
+              {
+                title: "Real problems to solve",
+                text: "Contests use open issues from real open-source projects, with a leaderboard.",
+              },
+              {
+                title: "A guide to any GitHub project",
+                text: "Load a project, browse its files and ask an AI guide what the code does.",
+              },
+              {
+                title: "A page to show employers",
+                text: "Each learner gets a public profile backed by the work they’ve had scored.",
+              },
+            ],
+          },
+          {
+            heading: "Why it matters for your business",
+            paragraphs: [
+              "You probably don’t need a coding school. But the same parts sit behind a staff portal, a members’ area, a course site or a tool that reads documents and answers questions about them.",
+            ],
+          },
+          {
+            heading: "For the technically curious",
+            paragraphs: [
+              "The site is built with Next.js and the server with Express. MongoDB and Postgres hold the data, and a Redis queue handles scoring in the background. If no AI service is available, a review says so instead of inventing a score.",
+            ],
+          },
+        ],
+        closing: "If you need logins, a dashboard or AI that works with your own information, tell me what it should do.",
+      },
+    },
+    {
       slug: "kettle-and-crumb",
       name: "Kettle & Crumb",
       kind: "Café website",
+      label: "Demo project for a made-up café",
       summary:
         "A one-page site for an Irani-style café in Pune. The menu reads like a painted price board, the page knows whether the café is open right now, and ordering starts with one tap on WhatsApp.",
       liveUrl: "https://kettle-and-crumb-fawn.vercel.app",
@@ -314,11 +509,11 @@ export const site: Site = {
       caseStudy: {
         title: "A website for Kettle & Crumb",
         description: "How a one-page café website answers customers’ questions and takes orders on WhatsApp.",
-        demoNotice:
+        notice:
           "This is a demo project. Kettle & Crumb is a made-up café, and its menu, prices, phone number and address are placeholders.",
         intro:
           "I built it to show what a site for a small café, bakery or shop can look like and do. Customers of a place like this arrive from Instagram, a friend’s WhatsApp message or Google Maps, usually on a phone and already nearby.",
-        phoneMenu: {
+        sidePhoto: {
           src: kettlePhoneMenu,
           alt: "Kettle & Crumb’s menu on a phone, styled as a teal price board with yellow rupee prices and tabs for each section",
         },
@@ -375,9 +570,32 @@ export const site: Site = {
           ],
           note: "Measured on 7 December 2026. Scores vary a little from run to run.",
         },
+        closing:
+          "The same approach works for a bakery, salon, clinic or any local business whose customers find it on their phones.",
       },
     },
   ],
+
+  pricing: {
+    heading: "What it costs",
+    intro: "These are starting prices. Tell me what you need and you’ll have an exact price before any work starts.",
+    from: "from",
+    tiers: [
+      { name: "Small", examples: "A one-page site, or a small add-on like a WhatsApp button or a speed fix", price: 5000 },
+      { name: "Medium", examples: "A site with several pages, online booking, or an invoice tool", price: 15000 },
+      { name: "Large", examples: "An AI chatbot, or a custom app with logins", price: 40000 },
+    ],
+    lists: [
+      {
+        heading: "What makes it cost more",
+        items: ["Logins for staff or customers", "Online payments", "AI features", "Moving old records across"],
+      },
+      {
+        heading: "What you pay separately",
+        items: ["Your domain name", "Hosting, if the site outgrows a free plan", "Payment, message or AI fees charged by those services"],
+      },
+    ],
+  },
 
   process: {
     heading: "How it goes",
@@ -396,7 +614,7 @@ export const site: Site = {
     heading: "Who you’ll be talking to",
     paragraphs: [
       "Me, Priyanshu. HeadScratch is the name I work under, so the person who replies to your message is the person who builds your project.",
-      "The work you see here is demo work for made-up businesses, and I always label it that way.",
+      "Some of the work here is real and some is a demo for a made-up business. Each one says which.",
     ],
   },
 
@@ -407,6 +625,7 @@ export const site: Site = {
     emailLabel: "Email me",
     profilesLabel: "Find me elsewhere",
     pickLabel: "What do you need help with?",
+    extraOptions: ["Something for the website I have"],
     otherLabel: "Something else",
     businessLabel: "What’s your business?",
     businessHint: "Optional, for example: a bakery in Thane",
@@ -423,8 +642,6 @@ export const site: Site = {
   caseStudyPage: {
     back: "Back to all work",
     closingHeading: "Want something like this?",
-    closingText:
-      "The same approach works for a bakery, salon, clinic or any local business whose customers find it on their phones.",
   },
 
   notFound: {

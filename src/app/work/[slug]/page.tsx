@@ -34,7 +34,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <h1 className="mt-4 max-w-[16ch] text-[2.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance sm:text-6xl">
           {study.title}
         </h1>
-        <p className="mt-6 max-w-[62ch] border-l-2 border-margin pl-5 text-pretty">{study.demoNotice}</p>
+        <p className="mt-6 max-w-[62ch] border-l-2 border-margin pl-5 text-pretty">{study.notice}</p>
         <div className="mt-10">
           <ProjectShots project={project} eager />
         </div>
@@ -71,37 +71,39 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 )}
               </section>
             ))}
-            <section>
-              <h2 className={h2}>{study.scores.heading}</h2>
-              <p className="mt-4">{study.scores.intro}</p>
-              <table className="mt-6 w-full max-w-xl text-left tabular-nums">
-                <thead>
-                  <tr>
-                    {study.scores.columns.map((col) => (
-                      <th key={col} scope="col" className="pb-2 font-bold">
-                        {col}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {study.scores.rows.map(([label, phone, laptop]) => (
-                    <tr key={label} className="border-t border-rule">
-                      <th scope="row" className="py-3 pr-4 font-normal">
-                        {label}
-                      </th>
-                      <td className="py-3">{phone}</td>
-                      <td className="py-3">{laptop}</td>
+            {study.scores && (
+              <section>
+                <h2 className={h2}>{study.scores.heading}</h2>
+                <p className="mt-4">{study.scores.intro}</p>
+                <table className="mt-6 w-full max-w-xl text-left tabular-nums">
+                  <thead>
+                    <tr>
+                      {study.scores.columns.map((col) => (
+                        <th key={col} scope="col" className="pb-2 font-bold">
+                          {col}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="mt-3 text-base text-pencil">{study.scores.note}</p>
-            </section>
+                  </thead>
+                  <tbody>
+                    {study.scores.rows.map(([label, phone, laptop]) => (
+                      <tr key={label} className="border-t border-rule">
+                        <th scope="row" className="py-3 pr-4 font-normal">
+                          {label}
+                        </th>
+                        <td className="py-3">{phone}</td>
+                        <td className="py-3">{laptop}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="mt-3 text-base text-pencil">{study.scores.note}</p>
+              </section>
+            )}
           </div>
           <Image
-            src={study.phoneMenu.src}
-            alt={study.phoneMenu.alt}
+            src={study.sidePhoto.src}
+            alt={study.sidePhoto.alt}
             sizes="320px"
             className="w-full max-w-80 rounded-3xl border-8 border-night lg:sticky lg:top-8"
           />
@@ -110,7 +112,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <section data-has-contact className="border-t border-rule bg-white">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
           <h2 className={h2}>{site.caseStudyPage.closingHeading}</h2>
-          <p className="mt-3 mb-6 max-w-[56ch] text-pretty">{site.caseStudyPage.closingText}</p>
+          <p className="mt-3 mb-6 max-w-[56ch] text-pretty">{study.closing}</p>
           <ContactButton />
         </div>
       </section>
