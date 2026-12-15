@@ -2,6 +2,8 @@
 
 Portfolio site for HeadScratch: websites and simple tools for small businesses, by Priyanshu.
 
+**Live:** https://headscratch.vercel.app
+
 ## Stack
 
 - Next.js 16 (App Router, TypeScript, Turbopack)
@@ -28,11 +30,11 @@ Everything on the site is in `src/data/site.ts`.
 npx vercel deploy --prod
 ```
 
-Set the WhatsApp number and email first: without them the site has no way to be contacted.
+The Vercel project `headscratch` is not connected to GitHub, so pushes do not deploy by themselves.
 
-## Lighthouse (local production build, mobile, 2026-12-15)
+## Lighthouse (live site, mobile, 2026-12-15)
 
 | Page | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Home | 90 | 100 | 100 | 100 |
-| Case study | 99 | 100 | 100 | 100 |
+| Home | 97 | 100 | 100 | 100 |
+| Case study | 98 | 100 | 100 | 100 |

@@ -1,5 +1,7 @@
 # Case study: the HeadScratch website
 
+**Live site:** [headscratch.vercel.app](https://headscratch.vercel.app)
+
 > **This is my own site, not client work.** HeadScratch is the name I freelance under. The café shown on it, Kettle & Crumb, is a demo for a made-up business.
 
 ## The idea
@@ -19,4 +21,4 @@ It's based on the rough-work margin of an exam sheet: blue pen, a pink margin li
 
 ## Fast, and works for everyone
 
-In Google's Lighthouse test on a phone setting, the pages scored 90 and 99 out of 100 for speed, and 100 for accessibility. The site works with a keyboard alone, and the drawing stays still for people who have asked their phone to reduce motion.
+In Google's Lighthouse test on a phone setting, the live pages scored 97 and 98 out of 100 for speed, and 100 for accessibility. The site works with a keyboard alone, and the drawing stays still for people who have asked their phone to reduce motion.
