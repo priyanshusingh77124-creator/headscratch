@@ -1,0 +1,119 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { buttonClass, ContactButton } from "@/components/ContactButton";
+import { ProjectShots } from "@/components/ProjectShots";
+import { site } from "@/data/site";
+
+export function generateStaticParams() {
+  return site.projects.map((p) => ({ slug: p.slug }));
+}
+
+async function findProject(params: PageProps<"/work/[slug]">["params"]) {
+  const { slug } = await params;
+  return site.projects.find((p) => p.slug === slug) ?? notFound();
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { caseStudy } = await findProject(params);
+  return { title: caseStudy.title, description: caseStudy.description };
+}
+
+const h2 = "text-3xl leading-tight font-bold sm:text-4xl";
+
+export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+  const project = await findProject(params);
+  const { caseStudy: study } = project;
+  return (
+    <>
+      <article className="mx-auto max-w-6xl px-5 pt-4 pb-20 sm:px-8 sm:pb-28">
+        <Link href="/#work" className="inline-block py-2 font-semibold text-ink underline decoration-2 underline-offset-4">
+          {site.caseStudyPage.back}
+        </Link>
+        <h1 className="mt-4 max-w-[16ch] text-[2.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance sm:text-6xl">
+          {study.title}
+        </h1>
+        <p className="mt-6 max-w-[62ch] border-l-2 border-margin pl-5 text-pretty">{study.demoNotice}</p>
+        <div className="mt-10">
+          <ProjectShots project={project} eager />
+        </div>
+        <p className="mt-10 max-w-[56ch] text-xl leading-normal text-pretty">{study.intro}</p>
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener"
+          className={`${buttonClass} mt-6 bg-ink text-white hover:bg-night`}
+        >
+          {site.work.liveLabel}
+          <span className="sr-only"> {site.newTab}</span>
+        </a>
+
+        <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_20rem] lg:items-start lg:gap-20">
+          <div className="space-y-14">
+            {study.sections.map((s) => (
+              <section key={s.heading}>
+                <h2 className={h2}>{s.heading}</h2>
+                {s.paragraphs?.map((p) => (
+                  <p key={p} className="mt-4 max-w-[62ch] text-pretty">
+                    {p}
+                  </p>
+                ))}
+                {s.points && (
+                  <dl className="mt-6 space-y-6">
+                    {s.points.map((point) => (
+                      <div key={point.title}>
+                        <dt className="text-xl font-bold">{point.title}</dt>
+                        <dd className="mt-1 max-w-[62ch] text-pretty">{point.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </section>
+            ))}
+            <section>
+              <h2 className={h2}>{study.scores.heading}</h2>
+              <p className="mt-4">{study.scores.intro}</p>
+              <table className="mt-6 w-full max-w-xl text-left tabular-nums">
+                <thead>
+                  <tr>
+                    {study.scores.columns.map((col) => (
+                      <th key={col} scope="col" className="pb-2 font-bold">
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {study.scores.rows.map(([label, phone, laptop]) => (
+                    <tr key={label} className="border-t border-rule">
+                      <th scope="row" className="py-3 pr-4 font-normal">
+                        {label}
+                      </th>
+                      <td className="py-3">{phone}</td>
+                      <td className="py-3">{laptop}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-3 text-base text-pencil">{study.scores.note}</p>
+            </section>
+          </div>
+          <Image
+            src={study.phoneMenu.src}
+            alt={study.phoneMenu.alt}
+            sizes="320px"
+            className="w-full max-w-80 rounded-3xl border-8 border-night lg:sticky lg:top-8"
+          />
+        </div>
+      </article>
+      <section className="border-t border-rule bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+          <h2 className={h2}>{site.caseStudyPage.closingHeading}</h2>
+          <p className="mt-3 mb-6 max-w-[56ch] text-pretty">{site.caseStudyPage.closingText}</p>
+          <ContactButton />
+        </div>
+      </section>
+    </>
+  );
+}

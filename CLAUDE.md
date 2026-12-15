@@ -1,0 +1,40 @@
+@AGENTS.md
+
+# HeadScratch (portfolio)
+
+## Goal
+Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-business owners into WhatsApp or email enquiries. Every demo project links back here. Unlike the demos, this is a real business site: real contact details only, never placeholders.
+
+## Stack
+- Next.js 16 (App Router, TypeScript, Turbopack), Tailwind CSS v4 (tokens in `@theme` in `src/app/globals.css`)
+- No client components, database or CMS. Deployed on Vercel.
+- Read `node_modules/next/dist/docs/` before using a Next API.
+
+## Pages
+- `/`: hero, services, work, how it goes, contact and about
+- `/work/[slug]`: one case study per entry in `projects`
+
+## Design direction: "rough work"
+The rough-work margin of an Indian exam sheet: ballpoint on cool white paper, a pink margin rule, one highlighter.
+
+| Token | Hex | Use |
+|---|---|---|
+| `paper` | `#F5F8FD` | Page background |
+| `rule` | `#C9D5EE` | Ruled lines between rows and sections |
+| `ink` | `#1F2FA8` | Links, buttons, the scribble, the work section |
+| `night` | `#14183A` | Text |
+| `pencil` | `#4A5078` | Secondary text |
+| `margin` | `#E0457B` | The margin rule only, never text |
+| `marker` | `#FFE14D` | Highlighter behind answers; buttons and text on `ink` only |
+
+- **Type:** Familjen Grotesk for everything, 700 for headings. (Atkinson Hyperlegible was tried and dropped: its slashed zeros make prices look like code.)
+- **Signature:** the hero scribble that untangles into a straight line. It draws once on load and is the only animation. Keep everything else quiet.
+- Services are problem and worked answer either side of the margin rule. No card grids, no all-caps labels, no arrows on links.
+
+## Rules
+- **All editable content lives in `src/data/site.ts`.** Empty contacts and profiles are not shown.
+- **Honesty:** no invented clients, testimonials, numbers or prices. Demo work is labelled as demo work. A service gets a `demo` slug only when that project is live.
+- When a demo ships: add it to `projects`, set `demo` on its service, add screenshots to `public/images/`.
+- Mobile-first, Lighthouse 90+ on mobile, WCAG AA, one h1 per page.
+- After every UI change: Playwright screenshots at 375, 768 and 1440 px, reviewed before calling a step done. Full-page captures restart the scribble, so check the hero in a normal viewport capture.
+- Push after each commit (branch `main`). Never commit `.env*` files or secrets.

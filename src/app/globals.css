@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* HeadScratch tokens: "rough work" (see CLAUDE.md for roles) */
+@theme inline {
+  --color-paper: #f5f8fd;
+  --color-rule: #c9d5ee;
+  --color-ink: #1f2fa8;
+  --color-night: #14183a;
+  --color-pencil: #4a5078;
+  --color-margin: #e0457b;
+  --color-marker: #ffe14d;
+
+  --font-sans: var(--font-familjen), system-ui, sans-serif;
+
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-night);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.bg-ink :focus-visible {
+  outline-color: var(--color-marker);
+}
+
+/* Highlighter stroke behind the answer to each problem */
+.marker {
+  background: linear-gradient(var(--color-marker), var(--color-marker)) 0 72% / 100% 58% no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.2em;
+  margin-inline: -0.2em;
+}
+
+/* Signature: the pen untangles the scribble once, on load.
+   Dashes exist only while it draws, so the resting line is always solid. */
+.scribble {
+  animation: untangle 2.2s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+}
+
+@keyframes untangle {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scribble {
+    animation: none;
+  }
+}
