@@ -22,4 +22,4 @@ It's based on the rough-work margin of an exam sheet: blue pen, a pink margin li
 
 ## Fast, and works for everyone
 
-In Google's Lighthouse test on a phone setting, the live pages scored 97 and 98 out of 100 for speed, and 100 for accessibility. The site works with a keyboard alone, and the drawing stays still for people who have asked their phone to reduce motion.
+In Google's Lighthouse test on a phone setting, the live pages scored between 91 and 100 out of 100 for speed, and 100 for accessibility. The site works with a keyboard alone, and the drawing stays still for people who have asked their phone to reduce motion.

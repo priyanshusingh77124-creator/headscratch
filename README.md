@@ -34,9 +34,9 @@ npx vercel deploy --prod
 
 The Vercel project `headscratch` is not connected to GitHub, so pushes do not deploy by themselves.
 
-## Lighthouse (live site, mobile, 2026-12-15)
+## Lighthouse (live site, mobile, 2026-12-16)
 
 | Page | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Home | 97 | 100 | 100 | 100 |
-| Case study | 98 | 100 | 100 | 100 |
+| Home | 100 | 100 | 100 | 100 |
+| Case study | 91 to 98 (four runs) | 100 | 100 | 100 |
