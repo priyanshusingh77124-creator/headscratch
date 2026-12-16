@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AddOns } from "@/components/AddOns";
 import { Contact } from "@/components/Contact";
 import { Hero } from "@/components/Hero";
@@ -5,15 +6,23 @@ import { Pricing } from "@/components/Pricing";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
+import { forBids } from "@/data/site";
+import { businessJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()).replace(/</g, "\\u003c") }}
+      />
       <Hero />
+      <Work />
       <Services />
       <AddOns />
-      <Work />
-      <Pricing />
+      {!forBids && <Pricing />}
       <Process />
       <Contact />
     </>

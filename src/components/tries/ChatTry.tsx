@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/data/site";
+import type { Site } from "@/data/site";
 
 const bubble = "w-fit max-w-[85%] rounded-lg px-3.5 py-2";
 
-export function ChatTry() {
-  const t = site.tries.chat;
+export function ChatTry({ copy: t }: { copy: Site["tries"]["chat"] }) {
   const [asked, setAsked] = useState<number[]>([]);
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/data/site";
+import type { Site } from "@/data/site";
 import { formatINR } from "@/lib/format";
 import { smallButton } from "./styles";
 
@@ -20,8 +20,7 @@ function tidy(rows: Row[]): Row[] {
   return [...seen.values()];
 }
 
-export function CleanupTry() {
-  const t = site.tries.cleanup;
+export function CleanupTry({ copy: t }: { copy: Site["tries"]["cleanup"] }) {
   const [clean, setClean] = useState(false);
   const rows = clean ? tidy(t.rows) : t.rows;
 

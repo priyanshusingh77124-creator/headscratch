@@ -2,14 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { site } from "@/data/site";
-import { whatsappHref } from "@/lib/links";
 
 /** WhatsApp button that stays in reach, except where the page already shows one. */
-export function FloatingContact() {
+export function FloatingContact({ href, label, newTab }: { href: string; label: string; newTab: string }) {
   const pathname = usePathname();
   const [covered, setCovered] = useState(true);
-  const href = whatsappHref();
 
   useEffect(() => {
     const visible = new Set<Element>();
@@ -25,7 +22,6 @@ export function FloatingContact() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  if (!href) return null;
   return (
     <a
       href={href}
@@ -36,8 +32,8 @@ export function FloatingContact() {
         covered ? "pointer-events-none translate-y-3 opacity-0" : ""
       }`}
     >
-      {site.floatingCta}
-      <span className="sr-only"> {site.newTab}</span>
+      {label}
+      <span className="sr-only"> {newTab}</span>
     </a>
   );
 }

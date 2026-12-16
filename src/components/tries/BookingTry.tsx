@@ -1,11 +1,10 @@
 "use client";
 
 import { useId, useState } from "react";
-import { site } from "@/data/site";
+import type { Site } from "@/data/site";
 import { smallButton } from "./styles";
 
-export function BookingTry() {
-  const t = site.tries.booking;
+export function BookingTry({ copy: t }: { copy: Site["tries"]["booking"] }) {
   const name = useId();
   const [time, setTime] = useState("");
   const [booked, setBooked] = useState(false);

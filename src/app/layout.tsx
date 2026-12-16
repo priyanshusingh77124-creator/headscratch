@@ -3,20 +3,25 @@ import { Familjen_Grotesk } from "next/font/google";
 import { FloatingContact } from "@/components/FloatingContact";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { site } from "@/data/site";
+import { forBids, site } from "@/data/site";
+import { whatsappHref } from "@/lib/links";
 import "./globals.css";
 
 const familjen = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: `${site.name} | ${site.descriptor}`, template: `%s | ${site.name}` },
+  metadataBase: new URL(site.url),
+  title: { default: `${site.descriptor} | ${site.name}`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: { siteName: site.name, type: "website", locale: "en_IN" },
+  // The copy for bids would only compete with the real site in search results
+  ...(forBids && { robots: { index: false } }),
 };
 
 export const viewport: Viewport = { themeColor: "#f5f8fd" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const whatsapp = whatsappHref(site.contact);
   return (
     <html lang="en-IN" className={`${familjen.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
@@ -31,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <FloatingContact />
+        {whatsapp && <FloatingContact href={whatsapp} label={site.floatingCta} newTab={site.newTab} />}
       </body>
     </html>
   );

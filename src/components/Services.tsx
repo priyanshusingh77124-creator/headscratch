@@ -11,13 +11,13 @@ export function Services() {
           <h2 className="text-4xl leading-tight font-bold tracking-[-0.01em] sm:text-5xl">
             {services.heading}
           </h2>
-          <p className="mt-3 text-pencil">{services.intro}</p>
+          <p className="mt-3 max-w-[60ch] text-pretty text-pencil">{services.intro}</p>
         </div>
         {/* Problem on the left, worked answer past the pink margin line */}
         <ul>
           {services.items.map((s) => (
             <li key={s.name} className="grid border-t border-rule md:grid-cols-[1fr_1.1fr]">
-              <p className="pt-7 pb-4 text-2xl leading-snug font-medium text-pretty md:sticky md:top-16 md:self-start md:py-9 md:pr-12">
+              <p className={`pt-7 pb-4 text-2xl leading-snug font-medium text-pretty md:py-9 md:pr-12 ${s.tryIt ? "md:sticky md:top-16 md:self-start" : ""}`}>
                 {s.problem}
               </p>
               <div className="mb-8 border-l-2 border-margin pl-5 md:mb-0 md:py-9 md:pl-10">
@@ -25,12 +25,12 @@ export function Services() {
                   <span className="marker">{s.name}</span>
                 </h3>
                 <p className="mt-2 max-w-[52ch] text-pretty">{s.answer}</p>
-                {s.demo && (
+                {s.link && (
                   <Link
-                    href={`/work/${s.demo.slug}`}
+                    href={s.link.href}
                     className="mt-2 inline-block py-1 font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-night"
                   >
-                    {s.demo.label}
+                    {s.link.label}
                     <span className="sr-only">: {s.name}</span>
                   </Link>
                 )}

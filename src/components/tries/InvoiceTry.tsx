@@ -1,12 +1,11 @@
 "use client";
 
 import { useId, useState } from "react";
-import { site } from "@/data/site";
+import type { Site } from "@/data/site";
 import { formatINR } from "@/lib/format";
 import { field } from "./styles";
 
-export function InvoiceTry() {
-  const t = site.tries.invoice;
+export function InvoiceTry({ copy: t }: { copy: Site["tries"]["invoice"] }) {
   const id = useId();
   const [item, setItem] = useState(t.item);
   const [amount, setAmount] = useState(t.amount);

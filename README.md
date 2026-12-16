@@ -22,10 +22,21 @@ npm run dev
 Everything on the site is in `src/data/site.ts`.
 
 - **Contacts:** `contact.whatsapp` (with country code), `contact.email` and `contact.profiles`. Anything left empty is not shown.
-- **New project:** add it to `projects` with screenshots in `public/images/`, set its `label` (demo, real or own product), then set `demo` on the matching service. `scores` is optional. Its case study page is created automatically at `/work/<slug>`.
+- **New project:** add it to `projects` with screenshots in `public/images/`, set its `label` (demo, real or own product), then set `link` on the matching service. `scores` is optional. Its case study page is created automatically at `/work/<slug>`.
 
 - **Prices:** the "from" prices and what affects them are in `pricing`. Extras for existing websites are in `addOns`.
 - **Small tools:** the wording, prices and example rows for the "Try a small version" tools are in `tries`.
+
+## Free website check-up
+
+`/check` opens a public page, reads its code and marks 12 things. `/check?url=example.com` links straight to a result.
+
+- `src/lib/check/address.ts` decides which addresses may be opened. `open.ts` fetches the page and refuses private network addresses at every step. `analyse.ts` marks it.
+- The wording is in `check` in `site.ts`. Run `npm test` after changing any of it.
+
+## Copy for freelance sites
+
+Upwork and others don't allow contact details before a contract. Building with `NEXT_PUBLIC_FOR_BIDS=1` leaves out the phone number, email, prices and contact form, hides the site from search engines, and opens the demos with `?plain`, which hides their contact links. It's meant for a second Vercel project, `headscratch-work`.
 
 ## Deploy
 

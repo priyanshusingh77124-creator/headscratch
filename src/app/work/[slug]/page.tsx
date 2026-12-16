@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { buttonClass, ContactButton } from "@/components/ContactButton";
+import { ContactButton } from "@/components/ContactButton";
 import { ProjectShots } from "@/components/ProjectShots";
-import { site } from "@/data/site";
+import { buttonClass } from "@/components/styles";
+import { forBids, site } from "@/data/site";
 
 export function generateStaticParams() {
   return site.projects.map((p) => ({ slug: p.slug }));
@@ -16,8 +17,8 @@ async function findProject(params: PageProps<"/work/[slug]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
-  const { caseStudy } = await findProject(params);
-  return { title: caseStudy.title, description: caseStudy.description };
+  const { slug, caseStudy } = await findProject(params);
+  return { title: caseStudy.title, description: caseStudy.description, alternates: { canonical: `/work/${slug}` } };
 }
 
 const h2 = "text-3xl leading-tight font-bold sm:text-4xl";
@@ -25,6 +26,7 @@ const h2 = "text-3xl leading-tight font-bold sm:text-4xl";
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const project = await findProject(params);
   const { caseStudy: study } = project;
+  const next = site.projects[(site.projects.indexOf(project) + 1) % site.projects.length];
   return (
     <>
       <article className="mx-auto max-w-6xl px-5 pt-4 pb-20 sm:px-8 sm:pb-28">
@@ -36,9 +38,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </h1>
         <p className="mt-6 max-w-[62ch] border-l-2 border-margin pl-5 text-pretty">{study.notice}</p>
         <div className="mt-10">
-          <ProjectShots project={project} eager />
+          <ProjectShots project={project} large />
         </div>
         <p className="mt-10 max-w-[56ch] text-xl leading-normal text-pretty">{study.intro}</p>
+        <p className="mt-4 text-pencil">
+          {site.work.techLabel} {project.tech}
+        </p>
         <a
           href={project.liveUrl}
           target="_blank"
@@ -112,10 +117,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <section data-has-contact className="border-t border-rule bg-white">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
           <h2 className={h2}>{site.caseStudyPage.closingHeading}</h2>
-          <p className="mt-3 mb-6 max-w-[56ch] text-pretty">{study.closing}</p>
-          <ContactButton />
+          <p className="mt-3 max-w-[56ch] text-pretty">{study.closing}</p>
+          {forBids ? (
+            <p className="mt-3 max-w-[56ch] text-pretty">{site.bidContact.text}</p>
+          ) : (
+            <div className="mt-6">
+              <ContactButton />
+            </div>
+          )}
         </div>
       </section>
+      <nav aria-label={site.caseStudyPage.next} className="border-t border-rule">
+        <Link href={`/work/${next.slug}`} className="group mx-auto block max-w-6xl px-5 py-8 sm:px-8">
+          <span className="text-pencil">{site.caseStudyPage.next}</span>
+          <span className="mt-1 block text-2xl font-bold text-ink underline decoration-2 underline-offset-4 group-hover:text-night">
+            {next.name}
+          </span>
+          <span className="mt-1 block">{next.kind}</span>
+        </Link>
+      </nav>
     </>
   );
 }

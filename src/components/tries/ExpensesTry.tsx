@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { site } from "@/data/site";
+import type { Site } from "@/data/site";
 import { formatINR } from "@/lib/format";
 import { field, smallButton } from "./styles";
 
@@ -22,8 +22,7 @@ function parse(text: string): Entry {
 
 const bubble = "w-fit max-w-[85%] rounded-lg px-3.5 py-2 break-words";
 
-export function ExpensesTry() {
-  const t = site.tries.expenses;
+export function ExpensesTry({ copy: t }: { copy: Site["tries"]["expenses"] }) {
   const id = useId();
   const [text, setText] = useState(t.example);
   const [entries, setEntries] = useState<Entry[]>([]);

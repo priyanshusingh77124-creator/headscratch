@@ -11,6 +11,8 @@ Most small-business owners don't go looking for "a web application". They have a
 ## What it does
 
 - **Speaks plainly.** Each service is one everyday problem next to what I'd build to fix it.
+- **Shows proof first.** Finished projects hang from the line at the top of the page, so nobody has to scroll to find them.
+- **Checks your website for free.** Type in an address and it marks 12 things, such as whether the page is set up for phones and whether Google can read it.
 - **Lets people try things.** Five services have a small working version on the page: book a slot, ask a chatbot, work out GST, tidy a messy list, log an expense.
 - **Shows finished work.** Each project can be opened on a phone and has its own case study.
 - **Is upfront about price.** Starting prices are on the page, with what makes a job cost more.
@@ -20,7 +22,7 @@ Most small-business owners don't go looking for "a web application". They have a
 
 ## How it looks, and why
 
-It's based on the rough-work margin of an exam sheet: blue pen, a pink margin line and a yellow highlighter. At the top, a tangled scribble pulls out into a straight line, which is the whole job in one drawing.
+It's based on the rough-work margin of an exam sheet: blue pen, a pink margin line and a yellow highlighter. At the top, a tangled scribble pulls out into a straight line with finished work hanging from it, which is the whole job in one drawing.
 
 ## Fast, and works for everyone
 

@@ -1,13 +1,14 @@
 "use client";
 
 import { useId, useState } from "react";
-import { site } from "@/data/site";
+import type { Site } from "@/data/site";
 import { emailHref, whatsappHref } from "@/lib/links";
-import { buttonClass } from "./ContactButton";
+import { buttonClass } from "./styles";
+
+type Props = { copy: Site["contactSection"]; contact: Site["contact"]; services: string[]; newTab: string };
 
 /** Writes the first message for the visitor, then opens it in WhatsApp or email. */
-export function MessageBuilder() {
-  const c = site.contactSection;
+export function MessageBuilder({ copy: c, contact, services, newTab }: Props) {
   const id = useId();
   const [service, setService] = useState("");
   const [business, setBusiness] = useState("");
@@ -16,12 +17,12 @@ export function MessageBuilder() {
   const message =
     (service ? c.messageNeed.replace("{service}", () => service) : c.messageOther) +
     (business.trim() ? c.messageBusiness.replace("{business}", () => business.trim()) : "");
-  const whatsapp = whatsappHref(message);
-  const email = emailHref(message);
+  const whatsapp = whatsappHref(contact, message);
+  const email = emailHref(contact, message);
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(site.contact.email);
+      await navigator.clipboard.writeText(contact.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -34,7 +35,7 @@ export function MessageBuilder() {
       <fieldset>
         <legend className="font-bold">{c.pickLabel}</legend>
         <div className="mt-3 flex flex-wrap gap-2">
-          {[...site.services.items.map((s) => s.name), ...c.extraOptions, ""].map((name) => (
+          {[...services, ...c.extraOptions, ""].map((name) => (
             <label
               key={name}
               className="cursor-pointer rounded-lg px-3.5 py-2.5 text-base leading-snug ring-1 ring-pencil ring-inset hover:bg-paper has-checked:bg-marker has-checked:font-semibold has-checked:ring-2 has-checked:ring-night has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink"
@@ -78,7 +79,7 @@ export function MessageBuilder() {
             className={`${buttonClass} bg-ink text-white hover:bg-night`}
           >
             {c.whatsappLabel}
-            <span className="sr-only"> {site.newTab}</span>
+            <span className="sr-only"> {newTab}</span>
           </a>
         )}
         {email && (
@@ -92,7 +93,7 @@ export function MessageBuilder() {
       </div>
       {email && (
         <p className="mt-5 flex flex-wrap items-center gap-x-4">
-          <span className="break-all text-pencil select-all">{site.contact.email}</span>
+          <span className="break-all text-pencil select-all">{contact.email}</span>
           <button
             type="button"
             onClick={copyEmail}

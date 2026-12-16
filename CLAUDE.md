@@ -7,11 +7,12 @@ Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-busi
 
 ## Stack
 - Next.js 16 (App Router, TypeScript, Turbopack), Tailwind CSS v4 (tokens in `@theme` in `src/app/globals.css`)
-- No database or CMS. No animation or UI libraries. Client components only where something is interactive: the small tools in `src/components/tries/`, `MessageBuilder` and `FloatingContact`. Deployed on Vercel.
+- No database or CMS. No animation or UI libraries. Client components only where something is interactive: the small tools in `src/components/tries/`, `MessageBuilder`, `CheckUp` and `FloatingContact`. Client components get their wording as props and import only types from `site.ts`, so phones don't download the whole file. `htmlparser2` reads pages for the check-up. Deployed on Vercel.
 - Read `node_modules/next/dist/docs/` before using a Next API.
 
 ## Pages
-- `/`: hero, services, add-ons for existing sites, work, prices, how it goes, contact and about
+- `/`: hero with work hanging from the line, work, services, check-up and add-ons, prices, how it goes, contact and about
+- `/check`: free website check-up. `/check?url=` is a shareable result. Only report what was really found.
 - `/work/[slug]`: one case study per entry in `projects`
 
 ## Design direction: "rough work"
@@ -28,15 +29,16 @@ The rough-work margin of an Indian exam sheet: ballpoint on cool white paper, a 
 | `marker` | `#FFE14D` | Highlighter behind answers; buttons and text on `ink` only |
 
 - **Type:** Familjen Grotesk for everything, 700 for headings. (Atkinson Hyperlegible was tried and dropped: its slashed zeros make prices look like code.)
-- **Signature:** the hero scribble that untangles into a straight line. It draws once on load and is the only animation. Keep everything else quiet.
+- **Signature:** the hero scribble that untangles into a straight line, with finished projects hanging from it. It draws once on load and is the only animation. Keep everything else quiet.
 - **Small tools:** each service without a full demo has a small working version (`tryIt` in `site.ts`). They run in the browser, really compute their result, send nothing anywhere, and say they are pretend. Never fake a result.
 - Services are problem and worked answer either side of the margin rule. No card grids, no all-caps labels, no arrows on links.
 
 ## Rules
+- **Two copies:** `NEXT_PUBLIC_FOR_BIDS=1` builds the copy for Upwork and similar, which ban contact details before a contract. After any change to contact details, build it and search `.next/static` and `.next/server/app` for the phone number and email.
 - **All editable content lives in `src/data/site.ts`.** Empty contacts and profiles are not shown.
-- **Honesty:** no invented clients, testimonials, numbers or prices. Prices are Priyanshu’s own "from" prices. Every project has a `label` saying whether it is a demo, a real project or Priyanshu’s own product. A service gets a `demo` only when that project is live.
+- **Honesty:** no invented clients, testimonials, numbers or prices. Prices are Priyanshu’s own "from" prices. Every project has a `label` saying whether it is a demo, a real project or Priyanshu’s own product. A service gets a `link` only when that project is live.
 - **Real clients:** show public pages only, never client data or reviews, and only with their permission.
-- When a demo ships: add it to `projects`, set `demo` on its service, add screenshots to `public/images/`.
+- When a demo ships: add it to `projects`, set `link` on its service, add screenshots to `public/images/`.
 - Mobile-first, Lighthouse 90+ on mobile, WCAG AA, one h1 per page.
 - After every UI change: Playwright screenshots at 375, 768 and 1440 px, reviewed before calling a step done. Full-page captures restart the scribble, so check the hero in a normal viewport capture.
 - Push after each commit (branch `main`). Never commit `.env*` files or secrets.

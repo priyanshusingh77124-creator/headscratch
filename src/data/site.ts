@@ -4,6 +4,8 @@
  * Any contact or profile left empty ("") is simply not shown on the site.
  */
 import type { StaticImageData } from "next/image";
+import type { CheckProblem } from "@/app/api/check/route";
+import type { CheckId } from "@/lib/check/analyse";
 import kettleDesktop from "../../public/images/kettle-desktop.jpg";
 import kettlePhone from "../../public/images/kettle-phone.jpg";
 import kettlePhoneMenu from "../../public/images/kettle-phone-menu.jpg";
@@ -16,6 +18,15 @@ import adyaPhoneTimes from "../../public/images/adya-phone-times.jpg";
 import mergynDesktop from "../../public/images/mergyn-desktop.jpg";
 import mergynPhone from "../../public/images/mergyn-phone.jpg";
 import mergynPhoneReview from "../../public/images/mergyn-phone-review.jpg";
+
+/**
+ * The same site is published twice. The second copy is for links in bids on Upwork, Fiverr and
+ * similar, which don't allow contact details before a contract. It has no phone, email or prices.
+ */
+export const forBids = process.env.NEXT_PUBLIC_FOR_BIDS === "1";
+
+/** Demos hide their own "get in touch" link when opened with ?plain */
+const demo = (url: string) => (forBids ? `${url}/?plain` : url);
 
 export type NavLink = {
   label: string;
@@ -30,8 +41,8 @@ export type Service = {
   problem: string;
   name: string;
   answer: string;
-  /** A finished project in `projects` and the words that link to it. Leave out until it is live. */
-  demo?: { slug: string; label: string };
+  /** Proof: a finished project (`/work/<slug>`) or a working page. Leave out until it is live. */
+  link?: { href: string; label: string };
   /** Small working version shown under the answer. Copy for each is in `tries`. */
   tryIt?: "booking" | "chat" | "invoice" | "cleanup" | "expenses";
 };
@@ -43,6 +54,8 @@ export type Project = {
   /** Says plainly whether this is a demo, a real project or my own product */
   label: string;
   summary: string;
+  /** What it's built with. Freelance clients often look for this. */
+  tech: string;
   liveUrl: string;
   desktop: Photo;
   phone: Photo;
@@ -65,6 +78,8 @@ export type Project = {
 };
 
 export type Site = {
+  /** Where this copy lives, without a slash at the end */
+  url: string;
   name: string;
   descriptor: string;
   description: string;
@@ -83,9 +98,43 @@ export type Site = {
   hero: {
     /** One sentence per line on wider screens */
     headline: string[];
-    intro: string; whatsappCta: string; contactCta: string; workCta: string };
+    intro: string;
+    whatsappCta: string;
+    contactCta: string;
+    workCta: string;
+    hungLabel: string;
+  };
   services: { heading: string; intro: string; tryLabel: string; items: Service[] };
-  addOns: { heading: string; intro: string; items: { name: string; text: string }[]; note: string };
+  addOns: { heading: string; intro: string; listHeading: string; items: { name: string; text: string }[]; note: string };
+  /** The free website check-up at /check */
+  check: {
+    title: string;
+    description: string;
+    heading: string;
+    intro: string;
+    inputLabel: string;
+    example: string;
+    button: string;
+    working: string;
+    /** {good} and {total} are filled in automatically */
+    score: string;
+    allGood: string;
+    fixHeading: string;
+    goodHeading: string;
+    thin: string;
+    note: string;
+    ctaHeading: string;
+    ctaText: string;
+    ctaButton: string;
+    /** {address} and {list} are filled in automatically */
+    message: string;
+    copy: string;
+    copied: string;
+    copyFailed: string;
+    /** "ok" and "none" are passes. Anything else is a problem, with advice. {value} is filled in automatically. */
+    results: Record<CheckId, Record<string, { title: string; advice?: string }>>;
+    problems: Record<CheckProblem, string>;
+  };
   /** Copy for the small working versions in the services section */
   tries: {
     booking: {
@@ -131,7 +180,7 @@ export type Site = {
       help: string;
     };
   };
-  work: { heading: string; intro: string; liveLabel: string; caseStudyLabel: string };
+  work: { heading: string; intro: string; liveLabel: string; caseStudyLabel: string; techLabel: string };
   projects: Project[];
   pricing: {
     heading: string;
@@ -163,13 +212,16 @@ export type Site = {
     copyEmail: string;
     copied: string;
   };
+  /** Shown instead of the contact section on the copy for bids */
+  bidContact: { heading: string; text: string };
   floatingCta: string;
-  caseStudyPage: { back: string; closingHeading: string };
+  caseStudyPage: { back: string; closingHeading: string; next: string };
   notFound: { heading: string; text: string; link: string };
   footer: string;
 };
 
 export const site: Site = {
+  url: forBids ? "https://headscratch-work.vercel.app" : "https://headscratch.vercel.app",
   name: "HeadScratch",
   descriptor: "Websites and simple tools for small businesses",
   description:
@@ -177,17 +229,24 @@ export const site: Site = {
   skipLink: "Skip to content",
   newTab: "(opens in a new tab)",
 
-  nav: [
-    { label: "Services", href: "/#services", wideOnly: true },
-    { label: "Work", href: "/#work" },
-    { label: "Prices", href: "/#prices" },
-    { label: "Contact", href: "/#contact" },
-  ],
+  nav: forBids
+    ? [
+        { label: "Work", href: "/#work" },
+        { label: "Services", href: "/#services" },
+        { label: "Site check", href: "/check", wideOnly: true },
+      ]
+    : [
+        { label: "Work", href: "/#work" },
+        { label: "Services", href: "/#services", wideOnly: true },
+        { label: "Prices", href: "/#prices" },
+        { label: "Free check", href: "/check", wideOnly: true },
+        { label: "Contact", href: "/#contact" },
+      ],
 
   contact: {
-    whatsapp: "+91 95558 95510",
+    whatsapp: forBids ? "" : "+91 95558 95510",
     whatsappMessage: "Hi Priyanshu! Here’s what I need help with:",
-    email: "headnscratcher@gmail.com",
+    email: forBids ? "" : "headnscratcher@gmail.com",
     emailSubject: "A problem for HeadScratch",
     profiles: [],
   },
@@ -199,6 +258,7 @@ export const site: Site = {
     whatsappCta: "Message me on WhatsApp",
     contactCta: "Get in touch",
     workCta: "See finished work",
+    hungLabel: "Finished work",
   },
 
   services: {
@@ -210,13 +270,25 @@ export const site: Site = {
         problem: "People look us up and find nothing but an old Facebook page.",
         name: "A website",
         answer: "A fast page with your prices, hours, directions and a WhatsApp button, made for phones first.",
-        demo: { slug: "kettle-and-crumb", label: "See the café demo" },
+        link: { href: "/work/kettle-and-crumb", label: "See the café demo" },
+      },
+      {
+        problem: "Our site is slow and falls apart on phones.",
+        name: "Website fixes",
+        answer: "I find what’s slowing it down or breaking it, put it right, and show you the before and after.",
+        link: { href: "/check", label: "Check your site now, free" },
+      },
+      {
+        problem: "We don’t show up when people search.",
+        name: "Getting found on Google",
+        answer:
+          "Clear page titles, proper business details and fast pages, so Google and AI search understand what you do. Nobody can promise you first place, and I won’t.",
       },
       {
         problem: "The phone rings all day with people asking for a slot.",
         name: "Online booking",
         answer: "Customers see which times are free and book one themselves, even after you’ve closed.",
-        demo: { slug: "therapy-with-dr-adya", label: "See a real one" },
+        link: { href: "/work/therapy-with-dr-adya", label: "See a real one" },
         tryIt: "booking",
       },
       {
@@ -226,10 +298,17 @@ export const site: Site = {
         tryIt: "chat",
       },
       {
+        problem: "The app I made with AI almost works.",
+        name: "Finishing AI-built apps",
+        answer:
+          "Stuck on something from Lovable, Bolt or Replit? I sort out the logins, data and errors, then help you put it live.",
+        link: { href: "/work/mergyn", label: "See an app I built" },
+      },
+      {
         problem: "Making GST invoices eats up my evenings.",
         name: "A GST invoice maker",
         answer: "Enter the items once. The tax is worked out and you get a clean invoice to send.",
-        demo: { slug: "laal-bahi", label: "See the full demo" },
+        link: { href: "/work/laal-bahi", label: "See the full demo" },
         tryIt: "invoice",
       },
       {
@@ -239,35 +318,151 @@ export const site: Site = {
         tryIt: "cleanup",
       },
       {
-        problem: "I never write expenses down until it’s too late.",
-        name: "A Telegram bot",
-        answer: "Send a quick message like “diesel 800” and it’s recorded and added up for you.",
+        problem: "I copy the same details from one place to another all day.",
+        name: "A bot for the busywork",
+        answer:
+          "Form entries land in your spreadsheet by themselves. Or text a Telegram bot “diesel 800” and it’s recorded and added up.",
         tryIt: "expenses",
       },
       {
         problem: "What we need doesn’t exist yet.",
         name: "A custom web app",
         answer: "Logins, dashboards and AI features, built around the way you already work.",
-        demo: { slug: "mergyn", label: "See one I built" },
+        link: { href: "/work/mergyn", label: "See one I built" },
       },
     ],
   },
 
   addOns: {
     heading: "Already have a website? Keep it.",
-    intro: "I can add one useful thing to the site you have, without starting again.",
+    intro: "Type its address to see what’s working and what isn’t. It’s free and takes a few seconds.",
+    listHeading: "Useful things I can add to it",
     items: [
       { name: "WhatsApp button or enquiry form", text: "Visitors reach you in one tap." },
-      { name: "Online booking", text: "A booking page that matches your site." },
       { name: "WhatsApp ordering", text: "Customers fill a basket and the order arrives as a message." },
-      { name: "Chatbot", text: "Answers the usual questions from your own information." },
+      { name: "Booking page or chatbot", text: "Made to match the site you have." },
       { name: "Online payments", text: "Take UPI and cards on your site." },
-      { name: "Speed and phone fixes", text: "Pages that load quickly and fit a small screen." },
       { name: "Google Business Profile", text: "Your hours, photos and directions set up on Google Maps." },
-      { name: "Automatic busywork", text: "Form entries go into a spreadsheet, and reminders send themselves." },
-      { name: "Monthly care", text: "Updates, backups and small changes, so the site doesn’t go stale." },
+      { name: "Monthly care", text: "Updates, backups and small changes, so it doesn’t go stale." },
     ],
-    note: "What’s possible depends on how your site was made. Send me the link and I’ll tell you.",
+    note: forBids
+      ? "What’s possible depends on how your site was made."
+      : "What’s possible depends on how your site was made. Send me the link and I’ll tell you.",
+  },
+
+  check: {
+    title: "Free website check-up",
+    description: "Type in a web address and see 12 things that help or hurt it on Google and on phones, in plain words.",
+    heading: "How’s your website doing?",
+    intro: "Type in its address. I’ll mark 12 things that affect how people find it and whether they get in touch.",
+    inputLabel: "Web address",
+    example: "yourshop.com",
+    button: "Check it",
+    working: "Opening the page…",
+    score: "{good} out of {total}",
+    allGood: "Nothing to fix here. That’s rare.",
+    fixHeading: "Worth fixing",
+    goodHeading: "Already right",
+    thin: "This page has very little text in its code. It may be filled in later by JavaScript, so some of these could be wrong.",
+    note: "This reads one page’s code and times how fast its server answers. It can’t judge how the page looks, and it isn’t a full audit.",
+    ctaHeading: "Want a hand with that?",
+    ctaText: forBids
+      ? "Tell me on the site where you found this link, and I’ll say which ones matter most for you."
+      : "Send me the list and I’ll say which ones matter most for you, and what they’d cost.",
+    ctaButton: "Send me the list on WhatsApp",
+    message: "Hi Priyanshu! I checked {address} on your site. It says these are worth fixing:\n{list}\nCan you help?",
+    copy: "Copy the list",
+    copied: "Copied",
+    copyFailed: "Couldn’t copy",
+    results: {
+      indexable: {
+        ok: { title: "Google is allowed to show it" },
+        missing: {
+          title: "It tells Google to stay away",
+          advice: "A “noindex” setting keeps this page out of search results. It’s often left on by accident after a site is built.",
+        },
+        blocked: {
+          title: "Search engines are shut out",
+          advice: "The site’s robots.txt file tells them not to read any page.",
+        },
+      },
+      title: {
+        ok: { title: "It has a title for search results: “{value}”" },
+        missing: { title: "It has no page title", advice: "The title is the blue link people see on Google. Say what you do and where." },
+      },
+      description: {
+        ok: { title: "It has a short description" },
+        missing: {
+          title: "It has no description",
+          advice: "Google can show one or two lines under your link. Without your own, it picks some text from the page.",
+        },
+      },
+      heading: {
+        ok: { title: "It has a main heading" },
+        missing: { title: "It has no main heading", advice: "One clear heading tells visitors and Google what the page is about." },
+      },
+      structured: {
+        ok: { title: "It has details written for search engines" },
+        missing: {
+          title: "Its business details aren’t labelled for Google",
+          advice: "A hidden block of code can state your name, hours, address or prices, so search engines don’t have to guess.",
+        },
+      },
+      sitemap: {
+        ok: { title: "It has a list of its pages for search engines" },
+        missing: {
+          title: "I couldn’t find a list of its pages",
+          advice: "A sitemap helps Google find every page. It matters less on a very small site.",
+        },
+      },
+      secure: {
+        ok: { title: "It opens securely" },
+        missing: { title: "It isn’t secure", advice: "Browsers label it “Not secure”, which puts people off. The certificate that fixes this is usually free." },
+      },
+      viewport: {
+        ok: { title: "It’s set up for phones" },
+        missing: { title: "It isn’t set up for phones", advice: "Phones will show a shrunken version of the desktop page, so people have to pinch and zoom." },
+      },
+      speed: {
+        ok: { title: "Its server answers quickly ({value})" },
+        slow: { title: "Its server is slow to answer ({value})", advice: "That’s the wait before anything can appear. Under one second is a good target." },
+      },
+      images: {
+        ok: { title: "Its pictures have descriptions" },
+        none: { title: "It has no pictures that need describing" },
+        missing: {
+          title: "{value} pictures have no description",
+          advice: "Visitors using a screen reader aren’t told what these show, and Google has to guess.",
+        },
+      },
+      contact: {
+        ok: { title: "People can get in touch from this page" },
+        missing: {
+          title: "I couldn’t find a quick way to get in touch",
+          advice: "There’s no call, WhatsApp or email link, and no form, on this page. On a phone, one tap should be enough.",
+        },
+      },
+      share: {
+        ok: { title: "It shows a preview when shared" },
+        missing: {
+          title: "It may look bare when shared",
+          advice: "Links sent on WhatsApp or Facebook should show a picture and a title. This page is missing one or both.",
+        },
+      },
+    },
+    problems: {
+      invalid: "That doesn’t look like a web address. Try something like yourshop.com.",
+      notfound: "There’s no website at that address. Check the spelling.",
+      timeout: "The site took more than ten seconds, so I stopped waiting. That’s worth fixing on its own.",
+      certificate: "The site’s security certificate has a problem, so browsers will warn people away. That’s the first thing to fix.",
+      refused: "The site didn’t answer. It may be down at the moment.",
+      private: "That address isn’t on the public internet, so I can’t open it.",
+      redirects: "The site keeps sending visitors in circles, so the page never opens.",
+      blocked: "The site turns automatic checks away, so I can’t mark it from here. That doesn’t mean anything’s wrong.",
+      broken: "That page gives an error. Check the address, or try the home page.",
+      notpage: "That address is a file, not a web page. Try the home page.",
+      busy: "That’s a lot of checks in one go. Wait a minute, then try again.",
+    },
   },
 
   tries: {
@@ -345,6 +540,7 @@ export const site: Site = {
     intro: "Open them on your phone. That’s where most of your customers will be.",
     liveLabel: "Open the live site",
     caseStudyLabel: "Read the case study",
+    techLabel: "Built with",
   },
 
   projects: [
@@ -355,6 +551,7 @@ export const site: Site = {
       label: "Real project for a psychologist",
       summary:
         "A site for a psychologist’s practice, with booking built in. Clients pick a type of session, choose a free day and time, and pay online. The practice can change its own words, prices and photos without calling me.",
+      tech: "Next.js and Razorpay",
       liveUrl: "https://www.therapywithdradya.com",
       desktop: {
         src: adyaDesktop,
@@ -432,6 +629,7 @@ export const site: Site = {
       label: "My own product",
       summary:
         "A place to learn web development by building real projects. Learners send in their code, get it scored with written feedback, and take on real problems from open-source projects. It shows what I can do when a job needs logins, dashboards and AI.",
+      tech: "Next.js, Express, MongoDB, Postgres and Redis",
       liveUrl: "https://mergyn.vercel.app",
       desktop: {
         src: mergynDesktop,
@@ -501,7 +699,8 @@ export const site: Site = {
       label: "Demo project for a made-up shop",
       summary:
         "An invoice book for a small handloom shop. It opens on who owes money, works out the GST, and writes the WhatsApp reminder for you. Try it: make an invoice, mark one as paid, or download the month for an accountant.",
-      liveUrl: "https://laal-bahi.vercel.app",
+      tech: "Next.js, TypeScript and Tailwind CSS",
+      liveUrl: demo("https://laal-bahi.vercel.app"),
       desktop: {
         src: bahiDesktop,
         alt: "Laal Bahi on a laptop: ₹76,839 to collect, above a list of unpaid invoices with red stubs for late ones and yellow for the rest",
@@ -584,7 +783,8 @@ export const site: Site = {
       label: "Demo project for a made-up café",
       summary:
         "A one-page site for an Irani-style café in Pune. The menu reads like a painted price board, the page knows whether the café is open right now, and ordering starts with one tap on WhatsApp.",
-      liveUrl: "https://kettle-and-crumb-fawn.vercel.app",
+      tech: "Next.js, TypeScript and Tailwind CSS",
+      liveUrl: demo("https://kettle-and-crumb-fawn.vercel.app"),
       desktop: {
         src: kettleDesktop,
         alt: "Kettle & Crumb home page on a laptop, with the headline “The kettle’s on, the bun maska’s warm” beside a photo of chai being poured",
@@ -687,7 +887,7 @@ export const site: Site = {
   process: {
     heading: "How it goes",
     steps: [
-      { title: "You message me", text: "Describe the problem in your own words. A voice note is fine." },
+      { title: "You message me", text: forBids ? "Describe the problem in your own words. No technical terms needed." : "Describe the problem in your own words. A voice note is fine." },
       {
         title: "We agree a plan",
         text: "I tell you what I’d build, what it costs and how long it takes, before any work starts.",
@@ -724,11 +924,17 @@ export const site: Site = {
     copied: "Copied",
   },
 
+  bidContact: {
+    heading: "So, what’s the head-scratcher?",
+    text: "Message me on the site where you found this link. Tell me what’s tangled and I’ll reply there with a plan and a price.",
+  },
+
   floatingCta: "WhatsApp me",
 
   caseStudyPage: {
     back: "Back to all work",
     closingHeading: "Want something like this?",
+    next: "Next project",
   },
 
   notFound: {

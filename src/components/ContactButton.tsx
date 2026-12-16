@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 import { whatsappHref } from "@/lib/links";
-
-export const buttonClass =
-  "inline-block rounded-lg whitespace-nowrap px-6 py-3.5 text-center font-semibold transition-[background-color,color,transform] duration-150 ease-snappy active:scale-[0.97] motion-reduce:transition-none";
+import { buttonClass } from "./styles";
 
 /** Opens WhatsApp when a number is set; otherwise goes to the contact section. */
 export function ContactButton() {
-  const href = whatsappHref();
+  const href = whatsappHref(site.contact);
   const classes = `${buttonClass} bg-ink text-white hover:bg-night`;
   if (!href) {
     return (

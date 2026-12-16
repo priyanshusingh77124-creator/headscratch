@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 export function Process() {
   const { heading, steps } = site.process;
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <section id="process" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
       <h2 className="text-4xl leading-tight font-bold tracking-[-0.01em] sm:text-5xl">{heading}</h2>
       <ol className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, i) => (
