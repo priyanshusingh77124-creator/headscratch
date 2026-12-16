@@ -25,14 +25,19 @@ export function Services() {
                   <span className="marker">{s.name}</span>
                 </h3>
                 <p className="mt-2 max-w-[52ch] text-pretty">{s.answer}</p>
-                {s.link && (
-                  <Link
-                    href={s.link.href}
-                    className="mt-2 inline-block py-1 font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-night"
-                  >
-                    {s.link.label}
-                    <span className="sr-only">: {s.name}</span>
-                  </Link>
+                {s.links && (
+                  <p className="mt-2 flex flex-wrap gap-x-6">
+                    {s.links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="inline-block py-1 font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-night"
+                      >
+                        {link.label}
+                        <span className="sr-only">: {s.name}</span>
+                      </Link>
+                    ))}
+                  </p>
                 )}
                 {s.tryIt && (
                   <details open={s.tryIt === "booking"} className="group mt-3">

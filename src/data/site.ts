@@ -12,12 +12,30 @@ import kettlePhoneMenu from "../../public/images/kettle-phone-menu.jpg";
 import bahiDesktop from "../../public/images/bahi-desktop.jpg";
 import bahiPhone from "../../public/images/bahi-phone.jpg";
 import bahiPhoneRemind from "../../public/images/bahi-phone-remind.jpg";
+import haldiDesktop from "../../public/images/haldi-desktop.jpg";
+import haldiPhone from "../../public/images/haldi-phone.jpg";
+import haldiPhoneUnsure from "../../public/images/haldi-phone-unsure.jpg";
+import gannaDesktop from "../../public/images/ganna-desktop.jpg";
+import gannaPhone from "../../public/images/ganna-phone.jpg";
+import gannaPhoneDesk from "../../public/images/ganna-phone-desk.jpg";
+import butterDesktop from "../../public/images/butter-desktop.jpg";
+import butterPhone from "../../public/images/butter-phone.jpg";
+import butterPhoneChart from "../../public/images/butter-phone-chart.jpg";
+import kahaanDesktop from "../../public/images/kahaan-desktop.jpg";
+import kahaanPhone from "../../public/images/kahaan-phone.jpg";
+import kahaanPhoneRack from "../../public/images/kahaan-phone-rack.jpg";
+import dhobiDesktop from "../../public/images/dhobi-desktop.jpg";
+import dhobiPhone from "../../public/images/dhobi-phone.jpg";
+import dhobiPhoneClean from "../../public/images/dhobi-phone-clean.jpg";
 import adyaDesktop from "../../public/images/adya-desktop.jpg";
 import adyaPhone from "../../public/images/adya-phone.jpg";
 import adyaPhoneTimes from "../../public/images/adya-phone-times.jpg";
 import mergynDesktop from "../../public/images/mergyn-desktop.jpg";
 import mergynPhone from "../../public/images/mergyn-phone.jpg";
 import mergynPhoneReview from "../../public/images/mergyn-phone-review.jpg";
+import pariharakPhone from "../../public/images/pariharak-phone.jpg";
+import pariharakPhoneHelp from "../../public/images/pariharak-phone-help.jpg";
+import pariharakPhonePractice from "../../public/images/pariharak-phone-practice.jpg";
 
 /**
  * The same site is published twice. The second copy is for links in bids on Upwork, Fiverr and
@@ -36,13 +54,15 @@ export type NavLink = {
 };
 export type Photo = { src: StaticImageData; alt: string };
 
+export type TextLink = { href: string; label: string };
+
 export type Service = {
   /** The client's problem, in their words */
   problem: string;
   name: string;
   answer: string;
-  /** Proof: a finished project (`/work/<slug>`) or a working page. Leave out until it is live. */
-  link?: { href: string; label: string };
+  /** Proof: finished projects (`/work/<slug>`) or a working page. Leave out until they are live. */
+  links?: TextLink[];
   /** Small working version shown under the answer. Copy for each is in `tries`. */
   tryIt?: "booking" | "chat" | "invoice" | "cleanup" | "expenses";
 };
@@ -56,9 +76,16 @@ export type Project = {
   summary: string;
   /** What it's built with. Freelance clients often look for this. */
   tech: string;
-  liveUrl: string;
-  desktop: Photo;
+  /** Where to try it. Leave out until it's released, and say where it stands in `status`. */
+  liveUrl?: string;
+  /** Hangs from the line at the top of the home page. Four fit. */
+  onLine?: boolean;
+  /** HeadScratch's own products get their own section. Status says plainly how far along each one is. */
+  product?: { status: string };
+  /** Leave out for phone apps, and give a second phone picture instead */
+  desktop?: Photo;
   phone: Photo;
+  phone2?: Photo;
   caseStudy: {
     title: string;
     description: string;
@@ -75,6 +102,23 @@ export type Project = {
     };
     closing: string;
   };
+};
+
+export type LookName = "quiet" | "loud" | "painted";
+
+/** A page for one kind of business, at `/for/<slug>`. Handy to link to when writing to one. */
+export type Audience = {
+  slug: string;
+  /** Follows "see what suits", so it starts with "a" */
+  label: string;
+  title: string;
+  description: string;
+  intro: string;
+  /** Start of the WhatsApp message */
+  message: string;
+  needs: { problem: string; answer: string; link?: TextLink }[];
+  /** Slugs of projects to show */
+  projects: string[];
 };
 
 export type Site = {
@@ -103,8 +147,36 @@ export type Site = {
     contactCta: string;
     workCta: string;
     hungLabel: string;
+    /** The box for typing a problem. Not on the copy for bids. */
+    ask: { label: string; placeholder: string; button: string };
   };
   services: { heading: string; intro: string; tryLabel: string; items: Service[] };
+  make: {
+    heading: string;
+    intro: string;
+    items: { name: string; text: string; link?: TextLink }[];
+    /** One made-up shop, drawn three ways */
+    looks: {
+      heading: string;
+      intro: string;
+      pick: string;
+      names: Record<LookName, string>;
+      shop: { name: string; line: string; text: string; button: string; prices: [string, string][] };
+      note: string;
+    };
+  };
+  night: { heading: string; intro: string; items: { time: string; text: string; link?: TextLink }[] };
+  faq: { heading: string; items: { ask: string; answer: string }[] };
+  audiencePage: {
+    pick: string;
+    needsHeading: string;
+    workHeading: string;
+    /** {price} is the smallest "from" price */
+    cost: string;
+    costLink: string;
+    others: string;
+  };
+  audiences: Audience[];
   addOns: { heading: string; intro: string; listHeading: string; items: { name: string; text: string }[]; note: string };
   /** The free website check-up at /check */
   check: {
@@ -180,7 +252,8 @@ export type Site = {
       help: string;
     };
   };
-  work: { heading: string; intro: string; liveLabel: string; caseStudyLabel: string; techLabel: string };
+  work: { heading: string; intro: string; yours: { heading: string; text: string; link: string }; liveLabel: string; caseStudyLabel: string; techLabel: string };
+  products: { heading: string; intro: string; caseStudyLabel: string };
   projects: Project[];
   pricing: {
     heading: string;
@@ -215,7 +288,7 @@ export type Site = {
   /** Shown instead of the contact section on the copy for bids */
   bidContact: { heading: string; text: string };
   floatingCta: string;
-  caseStudyPage: { back: string; closingHeading: string; next: string };
+  caseStudyPage: { back: string; backToProducts: string; closingHeading: string; next: string };
   notFound: { heading: string; text: string; link: string };
   footer: string;
 };
@@ -223,9 +296,8 @@ export type Site = {
 export const site: Site = {
   url: forBids ? "https://headscratch-work.vercel.app" : "https://headscratch.vercel.app",
   name: "HeadScratch",
-  descriptor: "Websites and simple tools for small businesses",
-  description:
-    "Websites, online booking, chatbots, GST invoices and custom web apps for small businesses, with clear starting prices. Built by Priyanshu.",
+  descriptor: "Custom websites, apps and tools for small businesses",
+  description: `HeadScratch makes custom websites, web and mobile apps, online booking, chatbots and GST tools for small businesses${forBids ? "" : ", with clear starting prices"}.`,
   skipLink: "Skip to content",
   newTab: "(opens in a new tab)",
 
@@ -233,11 +305,13 @@ export const site: Site = {
     ? [
         { label: "Work", href: "/#work" },
         { label: "Services", href: "/#services" },
+        { label: "Products", href: "/#products", wideOnly: true },
         { label: "Site check", href: "/check", wideOnly: true },
       ]
     : [
         { label: "Work", href: "/#work" },
         { label: "Services", href: "/#services", wideOnly: true },
+        { label: "Products", href: "/#products", wideOnly: true },
         { label: "Prices", href: "/#prices" },
         { label: "Free check", href: "/check", wideOnly: true },
         { label: "Contact", href: "/#contact" },
@@ -253,12 +327,12 @@ export const site: Site = {
 
   hero: {
     headline: ["Tell me what’s tangled.", "I’ll straighten it out."],
-    intro:
-      "I’m Priyanshu. I build websites and simple tools for cafés, clinics, shops and other small businesses.",
+    intro: "HeadScratch makes custom websites, apps and tools for small businesses. I’m Priyanshu, and I build them.",
     whatsappCta: "Message me on WhatsApp",
     contactCta: "Get in touch",
     workCta: "See finished work",
     hungLabel: "Finished work",
+    ask: { label: "What’s the headache?", placeholder: "People ring all day to book", button: "Send it on WhatsApp" },
   },
 
   services: {
@@ -270,13 +344,13 @@ export const site: Site = {
         problem: "People look us up and find nothing but an old Facebook page.",
         name: "A website",
         answer: "A fast page with your prices, hours, directions and a WhatsApp button, made for phones first.",
-        link: { href: "/work/kettle-and-crumb", label: "See the café demo" },
+        links: [{ href: "/work/kettle-and-crumb", label: "See the café demo" }],
       },
       {
         problem: "Our site is slow and falls apart on phones.",
         name: "Website fixes",
         answer: "I find what’s slowing it down or breaking it, put it right, and show you the before and after.",
-        link: { href: "/check", label: "Check your site now, free" },
+        links: [{ href: "/check", label: "Check your site now, free" }],
       },
       {
         problem: "We don’t show up when people search.",
@@ -288,13 +362,14 @@ export const site: Site = {
         problem: "The phone rings all day with people asking for a slot.",
         name: "Online booking",
         answer: "Customers see which times are free and book one themselves, even after you’ve closed.",
-        link: { href: "/work/therapy-with-dr-adya", label: "See a real one" },
+        links: [{ href: "/work/ganna-dental", label: "See the dentist demo" }, { href: "/work/therapy-with-dr-adya", label: "See a real one" }],
         tryIt: "booking",
       },
       {
         problem: "I type out the same ten answers every single day.",
         name: "A question-answering chatbot",
         answer: "It replies to the usual questions using your own information, and passes the rest on to you.",
+        links: [{ href: "/work/haldi-house", label: "See the guesthouse demo" }],
         tryIt: "chat",
       },
       {
@@ -302,36 +377,195 @@ export const site: Site = {
         name: "Finishing AI-built apps",
         answer:
           "Stuck on something from Lovable, Bolt or Replit? I sort out the logins, data and errors, then help you put it live.",
-        link: { href: "/work/mergyn", label: "See an app I built" },
+        links: [{ href: "/work/mergyn", label: "See an app I built" }],
       },
       {
         problem: "Making GST invoices eats up my evenings.",
         name: "A GST invoice maker",
         answer: "Enter the items once. The tax is worked out and you get a clean invoice to send.",
-        link: { href: "/work/laal-bahi", label: "See the full demo" },
+        links: [{ href: "/work/laal-bahi", label: "See the full demo" }],
         tryIt: "invoice",
       },
       {
-        problem: "Our spreadsheet is a mess, and I check rival prices by hand.",
-        name: "Spreadsheet clean-up and price tracking",
-        answer: "Duplicates and broken rows get fixed, and prices are checked for you on a schedule.",
+        problem: "Our customer spreadsheet is a mess.",
+        name: "Spreadsheet clean-up",
+        answer: "Repeats are merged, names, numbers and dates get one style, and anything doubtful is marked for you.",
+        links: [{ href: "/work/dhobi-list", label: "See the full tool" }],
         tryIt: "cleanup",
+      },
+      {
+        problem: "I check rival prices by hand, when I remember.",
+        name: "Price tracking",
+        answer: "Your suppliers’ or competitors’ prices, read for you every morning. You hear about it when something changes.",
+        links: [{ href: "/work/butter-watch", label: "See the price tracker" }],
       },
       {
         problem: "I copy the same details from one place to another all day.",
         name: "A bot for the busywork",
         answer:
           "Form entries land in your spreadsheet by themselves. Or text a Telegram bot “diesel 800” and it’s recorded and added up.",
+        links: [{ href: "/work/kahaan-gaya", label: "See the expense bot" }],
         tryIt: "expenses",
       },
       {
         problem: "What we need doesn’t exist yet.",
-        name: "A custom web app",
-        answer: "Logins, dashboards and AI features, built around the way you already work.",
-        link: { href: "/work/mergyn", label: "See one I built" },
+        name: "A custom app",
+        answer: "For the web, for phones or both. Logins, dashboards and AI features, built around the way you already work.",
+        links: [{ href: "/work/mergyn", label: "See a web app" }, { href: "/work/pariharak", label: "See a phone app" }],
       },
     ],
   },
+
+  make: {
+    heading: "What HeadScratch makes",
+    intro: "Custom websites, apps and tools, each designed from a blank page for the business that asked.",
+    items: [
+      { name: "Custom websites", text: "Built around your photos, your prices and your customers. No templates.", link: { href: "/work/kettle-and-crumb", label: "See a café’s" } },
+      { name: "Web apps", text: "Booking systems, dashboards, staff portals. They open in a browser, so there’s nothing to install.", link: { href: "/work/mergyn", label: "See Mergyn" } },
+      { name: "Mobile apps", text: "Phone apps made with Flutter, which covers both Android and iPhone.", link: { href: "/work/pariharak", label: "See Pariharak" } },
+      { name: "Online shops", text: "A catalogue, a basket, and payment by UPI or card. Or simply orders on WhatsApp." },
+      { name: "AI chatbots", text: "They answer from your own information and pass the rest to you.", link: { href: "/work/haldi-house", label: "See a guesthouse’s" } },
+      { name: "Bots and automation", text: "Records, reminders, reports and price checks that look after themselves.", link: { href: "/work/kahaan-gaya", label: "See an expense bot" } },
+      { name: "Paperwork tools", text: "GST invoices, quotations, job cards and clean customer lists.", link: { href: "/work/laal-bahi", label: "See an invoice book" } },
+    ],
+    looks: {
+      heading: "One tailor, three ways",
+      intro: "Same shop, same words. You choose how it feels.",
+      pick: "Choose a look",
+      names: { quiet: "Quiet", loud: "Loud", painted: "Painted sign" },
+      shop: {
+        name: "Teen Button",
+        line: "Clothes that fit, by Friday",
+        text: "Blouses, kurtas and alterations, cut and stitched in Nagpur.",
+        button: "Book a fitting",
+        prices: [
+          ["Blouse", "₹450"],
+          ["Kurta", "₹700"],
+          ["Alterations", "₹80"],
+        ],
+      },
+      note: "Teen Button is made up.",
+    },
+  },
+
+  night: {
+    heading: "While the shop was shut",
+    intro: "What one night could look like with a few of these working for you. The night is made up. The demos are there to try.",
+    items: [
+      { time: "9:12 pm", text: "A patient with a sore tooth picks a free slot and books it.", link: { href: "/work/ganna-dental", label: "Ganna Dental" } },
+      { time: "11:40 pm", text: "A guest asks about bringing a dog, and gets the answer from the owner’s notes.", link: { href: "/work/haldi-house", label: "Haldi House" } },
+      { time: "6:00 am", text: "Three suppliers’ prices are read. Butter is cheapest at Morning Cart.", link: { href: "/work/butter-watch", label: "Butter Watch" } },
+      { time: "8:30 am", text: "A polite reminder is written for the invoice that’s late.", link: { href: "/work/laal-bahi", label: "Laal Bahi" } },
+      { time: "8:45 am", text: "You finish your chai, read it over and press send." },
+    ],
+  },
+
+  faq: {
+    heading: "Fair questions",
+    items: [
+      { ask: "I don’t know what I need. Is that a problem?", answer: "No. Tell me what goes wrong in a normal week, and I’ll suggest the smallest thing that would fix it." },
+      { ask: "Have you done this for real businesses?", answer: "One so far: a psychologist’s site that takes bookings and payments. Two more are HeadScratch’s own products. The rest are demos for made-up businesses, and you can try every one of them." },
+      { ask: "How long will it take?", answer: "It depends on what you need. You’ll get a date along with the price, before any work starts." },
+      { ask: "Is it mine afterwards?", answer: "Yes, code included." },
+      { ask: "Can I change things myself?", answer: "The everyday things, yes: prices, hours, photos and words. I’ll show you how." },
+      { ask: "Do you work with businesses outside India?", answer: "Yes. Everything happens online." },
+    ],
+  },
+
+  audiencePage: { pick: "Or see what suits", needsHeading: "What usually goes wrong", workHeading: "Try it yourself", cost: "Small jobs start at {price}. Tell me what you need and you’ll have an exact price before any work starts.", costLink: "See all prices", others: "Not you? See what suits" },
+
+  audiences: [
+    {
+      slug: "clinics",
+      label: "a clinic",
+      title: "Fewer phone calls for your clinic",
+      description: "Online booking, reminders, payments and a clear website for clinics, dentists, physios and therapists.",
+      intro: "Patients remember their appointment at eleven at night. Let them book, move and cancel by themselves, while you look after the one in the chair.",
+      message: "Hi Priyanshu! I run a clinic and I’d like to talk about: ",
+      needs: [
+        { problem: "The phone rings while you’re with a patient.", answer: "Online booking that only offers times long enough for the treatment. It works after hours too.", link: { href: "/work/ganna-dental", label: "See the dentist demo" } },
+        { problem: "People forget, and the chair stays empty.", answer: "A reminder the evening before, with a link to move the time instead of just not coming." },
+        { problem: "You’d like to be paid before they arrive.", answer: "Payment online as the last step of booking.", link: { href: "/work/therapy-with-dr-adya", label: "See a real one" } },
+        { problem: "Patients can’t find your timings or fees.", answer: "A fast website with your treatments, fees, hours and directions. It asks for as little private information as it can." },
+      ],
+      projects: ["ganna-dental", "therapy-with-dr-adya"],
+    },
+    {
+      slug: "cafes",
+      label: "a café or bakery",
+      title: "More orders for your café, less typing",
+      description: "Websites, WhatsApp ordering, price tracking and expense bots for cafés, bakeries and small restaurants.",
+      intro: "Someone nearby is hungry and looking at their phone. Show them the menu, tell them you’re open, and make ordering one tap.",
+      message: "Hi Priyanshu! I run a café or bakery and I’d like to talk about: ",
+      needs: [
+        { problem: "Your menu online is a photo from two years ago.", answer: "A one-page site with today’s menu and prices. It says whether you’re open right now.", link: { href: "/work/kettle-and-crumb", label: "See the café demo" } },
+        { problem: "Delivery apps take a cut of every order.", answer: "An order button that opens WhatsApp with the message already started. No commission on those." },
+        { problem: "Butter went up, and you noticed a month later.", answer: "Your suppliers’ prices checked for you, with a note when one drops.", link: { href: "/work/butter-watch", label: "See the price tracker" } },
+        { problem: "The cash box never quite matches.", answer: "Text a bot what you spent. It keeps the list and adds it up.", link: { href: "/work/kahaan-gaya", label: "See the expense bot" } },
+      ],
+      projects: ["kettle-and-crumb", "butter-watch", "kahaan-gaya"],
+    },
+    {
+      slug: "guesthouses",
+      label: "a guesthouse",
+      title: "Answer your guests while you sleep",
+      description: "Chatbots, direct enquiries and booking pages for guesthouses, homestays and small hotels.",
+      intro: "Guests write at midnight and book whoever replies first. That can be you, without staying up.",
+      message: "Hi Priyanshu! I run a guesthouse and I’d like to talk about: ",
+      needs: [
+        { problem: "It’s the same ten questions, at all hours.", answer: "A chatbot that answers from your own notes and leaves the rest for you. It won’t invent a swimming pool.", link: { href: "/work/haldi-house", label: "See the guesthouse demo" } },
+        { problem: "Enquiries arrive without dates or numbers.", answer: "A short form that asks for both, then opens WhatsApp with everything filled in." },
+        { problem: "Booking sites keep a share of every stay.", answer: "Your own page where people can book directly and pay an advance.", link: { href: "/work/therapy-with-dr-adya", label: "See booking with payment" } },
+        { problem: "Your photos are lovely, and nobody sees them.", answer: "A fast website with your rooms, prices, house rules and how to find you, set up so Google can read it." },
+      ],
+      projects: ["haldi-house", "therapy-with-dr-adya"],
+    },
+    {
+      slug: "shops",
+      label: "a shop or trade",
+      title: "Get your evenings back from paperwork",
+      description: "GST invoices, payment reminders, clean customer lists and supplier price tracking for shops and traders.",
+      intro: "You sell all day and do the paperwork at night. Most of it is the same few jobs again and again, and those can mostly do themselves.",
+      message: "Hi Priyanshu! I run a shop and I’d like to talk about: ",
+      needs: [
+        { problem: "Every GST invoice means doing the sums again.", answer: "Enter the items once. The tax is worked out and the next number is ready.", link: { href: "/work/laal-bahi", label: "See the invoice book" } },
+        { problem: "Asking for money is awkward.", answer: "It shows who’s late and writes a polite reminder. You read it and press send." },
+        { problem: "Your customer list is really four lists.", answer: "One clean list, with nobody in it twice.", link: { href: "/work/dhobi-list", label: "Clean one now, free" } },
+        { problem: "Suppliers change their prices without telling you.", answer: "The prices you buy at, checked every morning.", link: { href: "/work/butter-watch", label: "See the price tracker" } },
+      ],
+      projects: ["laal-bahi", "dhobi-list", "butter-watch"],
+    },
+    {
+      slug: "classes",
+      label: "a class or practice",
+      title: "Fill your calendar, not your inbox",
+      description: "Booking, payments, course sites and chatbots for tutors, coaches, trainers and therapists.",
+      intro: "You’re good at teaching, coaching or listening. Fixing times and chasing fees is the part you’d rather skip.",
+      message: "Hi Priyanshu! I run classes or a practice and I’d like to talk about: ",
+      needs: [
+        { problem: "Fixing one session takes ten messages.", answer: "People see your free times, choose one and pay. You get breathing space between sessions.", link: { href: "/work/therapy-with-dr-adya", label: "See a real one" } },
+        { problem: "Your course lives in a WhatsApp group.", answer: "A members’ area with lessons in order, work to hand in, and feedback.", link: { href: "/work/mergyn", label: "See Mergyn" } },
+        { problem: "New students all ask the same things.", answer: "A chatbot that knows your fees, batches and rules, and passes the rest to you.", link: { href: "/work/haldi-house", label: "See the chatbot" } },
+        { problem: "People can’t tell what makes you different.", answer: "A website in your own words, with who you help, what it costs and how to start." },
+      ],
+      projects: ["therapy-with-dr-adya", "mergyn"],
+    },
+    {
+      slug: "app-ideas",
+      label: "an app idea",
+      title: "Take your app from almost to live",
+      description: "Finishing apps built with Lovable, Bolt or Replit, and building custom web and mobile apps from scratch.",
+      intro: "Maybe it’s a sketch, or maybe an AI tool built most of it and then got stuck. Either way, tell me what it should do.",
+      message: "Hi Priyanshu! I have an app I’d like help with: ",
+      needs: [
+        { problem: "You built it with AI, and it nearly works.", answer: "I find out why, in plain words, and fix the logins, data and errors." },
+        { problem: "It works on your laptop and nowhere else.", answer: "A real address, a database, and a way to put out changes without breaking it.", link: { href: "/work/mergyn", label: "See one that’s live" } },
+        { problem: "You need it on people’s phones.", answer: "An app made with Flutter for Android and iPhone, and help with getting it into the stores.", link: { href: "/work/pariharak", label: "See one being built" } },
+        { problem: "You want AI in it, without a surprise bill.", answer: "Answers drawn from your own information, a spending limit, and something sensible to show when the AI is down.", link: { href: "/work/haldi-house", label: "See how that works" } },
+      ],
+      projects: ["mergyn", "pariharak"],
+    },
+  ],
 
   addOns: {
     heading: "Already have a website? Keep it.",
@@ -541,6 +775,17 @@ export const site: Site = {
     liveLabel: "Open the live site",
     caseStudyLabel: "Read the case study",
     techLabel: "Built with",
+    yours: {
+      heading: "This space is yours",
+      text: forBids ? "Tell me what’s tangled, on the site where you found this link." : "Tell me what’s tangled and I’ll tell you what I’d make.",
+      link: forBids ? "See what I can make" : "Start a message",
+    },
+  },
+
+  products: {
+    heading: "HeadScratch makes its own products too",
+    intro: "Alongside client work, I build my own. What they teach me goes into what I build for you.",
+    caseStudyLabel: "More about {name}",
   },
 
   projects: [
@@ -549,6 +794,7 @@ export const site: Site = {
       name: "Therapy with Dr. Adya",
       kind: "Website and online booking",
       label: "Real project for a psychologist",
+      onLine: true,
       summary:
         "A site for a psychologist’s practice, with booking built in. Clients pick a type of session, choose a free day and time, and pay online. The practice can change its own words, prices and photos without calling me.",
       tech: "Next.js and Razorpay",
@@ -623,73 +869,104 @@ export const site: Site = {
       },
     },
     {
-      slug: "mergyn",
-      name: "Mergyn",
-      kind: "Learning platform with AI feedback",
-      label: "My own product",
+      slug: "haldi-house",
+      name: "Haldi House",
+      kind: "A chatbot for a guesthouse",
+      label: "Demo project for a made-up guesthouse",
+      onLine: true,
       summary:
-        "A place to learn web development by building real projects. Learners send in their code, get it scored with written feedback, and take on real problems from open-source projects. It shows what I can do when a job needs logins, dashboards and AI.",
-      tech: "Next.js, Express, MongoDB, Postgres and Redis",
-      liveUrl: "https://mergyn.vercel.app",
+        "Guests ask about the dog, the train and the cold at midnight. It answers from the owner’s own notes and says which note it used. If the notes don’t cover it, it says so and leaves the question for the owner.",
+      tech: "Next.js and Claude",
+      liveUrl: demo("https://haldi-house.vercel.app"),
       desktop: {
-        src: mergynDesktop,
-        alt: "Mergyn’s home page on a laptop, with the headline “Build Real Skills. Prove Them Publicly.” above a sample code review",
+        src: haldiDesktop,
+        alt: "Haldi House on a laptop: a yellow wall with a purple window holding the chat, beside the owner’s notes",
       },
-      phone: {
-        src: mergynPhone,
-        alt: "The same Mergyn home page on a phone",
-      },
+      phone: { src: haldiPhone, alt: "The chatbot on a phone, answering a question about bringing a dog" },
       caseStudy: {
-        title: "Mergyn, a place to learn by building",
-        description: "A learning platform with scored projects, AI feedback and a guide to any GitHub project.",
+        title: "A chatbot that knows when to say “I’m not sure”",
+        description: "A guesthouse chatbot that answers from the owner’s notes and passes on what it doesn’t know.",
         notice:
-          "This is my own product, not client work. The scores in the pictures are samples, and you need an account to see past the home page.",
+          "This is a demo project. Haldi House, its owner Meera and its prices are made up. The AI part is built and tested but switched off on the public demo for now, so it picks the closest note by matching words, and says so.",
         intro:
-          "Watching tutorials feels like progress until you have to build something. Mergyn gives learners projects to build, then tells them what’s good and what to fix.",
+          "Guests ask a guesthouse the same ten questions, often at midnight, and book whoever replies first. Most chatbots answer fast but make things up, and then the owner has to honour a promise nobody made.",
         sidePhoto: {
-          src: mergynPhoneReview,
-          alt: "A sample review on a phone, with scores for code quality, architecture, readability, requirements and originality",
+          src: haldiPhoneUnsure,
+          alt: "Asked about a swimming pool, the chatbot says it isn’t sure and has left the question for Meera",
         },
         sections: [
           {
-            heading: "What’s inside",
+            heading: "What it does for the owner",
             points: [
-              {
-                title: "Projects in order",
-                text: "Learning tracks go from easy to hard, with the resources needed for each step.",
-              },
-              {
-                title: "Feedback on every project",
-                text: "Automatic checks measure the code itself, then AI reviews it. Learners get five scores and a written explanation.",
-              },
-              {
-                title: "Real problems to solve",
-                text: "Contests use open issues from real open-source projects, with a leaderboard.",
-              },
-              {
-                title: "A guide to any GitHub project",
-                text: "Load a project, browse its files and ask an AI guide what the code does.",
-              },
-              {
-                title: "A page to show employers",
-                text: "Each learner gets a public profile backed by the work they’ve had scored.",
-              },
+              { title: "Answers from your notes only", text: "The notes are plain sentences on one page. Change a price there and the next guest gets the new one." },
+              { title: "Shows where an answer came from", text: "Each reply names the note it used, so it’s easy to check." },
+              { title: "Admits when it doesn’t know", text: "Ask about a swimming pool and it won’t guess. The question waits for Meera." },
+              { title: "Learns from one reply", text: "Meera’s answer becomes a note, so nobody has to ask twice." },
+              { title: "Keeps going without AI", text: "If the AI service is down, it finds the closest note and shows that instead." },
             ],
           },
           {
-            heading: "Why it matters for your business",
+            heading: "Why it looks this way",
             paragraphs: [
-              "You probably don’t need a coding school. But the same parts sit behind a staff portal, a members’ area, a course site or a tool that reads documents and answers questions about them.",
+              "The page is the house’s yellow wall and the chat is its window, with shutters that open when you arrive. Guests leave a question on the sill, the way they might call up to a neighbour.",
             ],
           },
           {
-            heading: "For the technically curious",
+            heading: "What a real version would add",
             paragraphs: [
-              "The site is built with Next.js and the server with Express. MongoDB and Postgres hold the data, and a Redis queue handles scoring in the background. If no AI service is available, a review says so instead of inventing a score.",
+              "Your own notes, your look, and a message to your phone when a question is waiting. It can sit on your website or answer on WhatsApp, with a monthly spending limit so the AI bill can’t surprise you.",
             ],
           },
         ],
-        closing: "If you need logins, a dashboard or AI that works with your own information, tell me what it should do.",
+        closing: "The same chatbot suits a clinic, a school, a shop or anyone who types the same answers every day.",
+      },
+    },
+    {
+      slug: "ganna-dental",
+      name: "Ganna Dental",
+      kind: "Online booking for a clinic",
+      label: "Demo project for a made-up dentist",
+      summary:
+        "Patients book by picking a tooth. Upper teeth are mornings, lower teeth are evenings, gaps are taken, and your choice turns gold. The front desk sees the same day from the other side.",
+      tech: "Next.js, TypeScript and Tailwind CSS",
+      liveUrl: demo("https://ganna-dental.vercel.app"),
+      desktop: {
+        src: gannaDesktop,
+        alt: "Ganna Dental on a laptop: choose a treatment and a day, then a free tooth in a drawing of a mouth",
+      },
+      phone: { src: gannaPhone, alt: "Booking on a phone, with three gold teeth marking a 45-minute filling at 7:45 in the evening" },
+      caseStudy: {
+        title: "Booking a dentist by picking a tooth",
+        description: "Online booking for a small clinic, with a front desk view and reminders ready to send.",
+        notice: "This is a demo project. The clinic, its dentist and its patients are made up. What you type stays in your own browser.",
+        intro:
+          "A small clinic runs on one phone and one paper diary. Calls come in while the dentist is working, and nobody answers at night, when most people remember their tooth.",
+        sidePhoto: { src: gannaPhoneDesk, alt: "The front desk view on a phone, with booked times shown as green teeth" },
+        sections: [
+          {
+            heading: "What it does for the clinic",
+            points: [
+              { title: "Patients book by themselves", text: "They choose what they need, a day and a free time, at any hour." },
+              { title: "Only times that fit", text: "A filling needs three slots in a row, so it won’t offer a gap that’s too short." },
+              { title: "Plans can change", text: "Patients can move or cancel on their own, and the old time opens up for someone else." },
+              { title: "The desk sees the whole day", text: "Who’s coming, who’s waiting and who didn’t turn up. Staff can add people who phoned and keep time free for lunch." },
+              { title: "Reminders ready to send", text: "One tap opens WhatsApp with the message written." },
+            ],
+          },
+          {
+            heading: "Why it looks this way",
+            paragraphs: [
+              "An adult has sixteen upper teeth and sixteen lower ones. The clinic has sixteen slots in the morning and sixteen in the evening. People remember it, and it still reads as a plain list of times for anyone using a screen reader.",
+            ],
+          },
+          {
+            heading: "What a real version would add",
+            paragraphs: [
+              "One shared diary for every device, a login for staff, and reminders that go out by themselves the evening before. It could also take a small deposit.",
+            ],
+          },
+        ],
+        closing: "The same system suits salons, tutors, physios, photographers and anyone else who sells their time.",
       },
     },
     {
@@ -777,10 +1054,57 @@ export const site: Site = {
       },
     },
     {
+      slug: "butter-watch",
+      name: "Butter Watch",
+      kind: "A price tracker",
+      label: "Demo project for a made-up bakery",
+      onLine: true,
+      summary:
+        "It reads the price of butter, flour and eggs off three shops’ pages and says who’s cheapest today. Each price is a stick of butter, and the slice cut off the end is what you’d save. Paste a link to a real product and it tries that too.",
+      tech: "Next.js, TypeScript and htmlparser2",
+      liveUrl: demo("https://butter-watch.vercel.app"),
+      desktop: {
+        src: butterDesktop,
+        alt: "Butter Watch on a laptop: three shops’ butter prices drawn as sticks of butter, cheapest first",
+      },
+      phone: { src: butterPhone, alt: "The same three prices on a phone, with the cheapest shop marked" },
+      caseStudy: {
+        title: "Buy on the right day, from the right shop",
+        description: "A price tracker that reads shop pages, shows how prices moved and says when to buy.",
+        notice: "This is a demo project. The bakery, the three shops and their prices are made up. The price reading is real.",
+        intro:
+          "A bakery buys butter every week. The price moves, the shops take turns being cheapest, and nobody has time to open three websites each morning. So they order from the usual place and find out at the end of the month.",
+        sidePhoto: { src: butterPhoneChart, alt: "Ninety days of butter prices at three shops on a phone, with the baker’s target price as a dashed line" },
+        sections: [
+          {
+            heading: "What it does for the baker",
+            points: [
+              { title: "One look says where to buy", text: "Pick an item and the three shops line up, cheapest first." },
+              { title: "It shows what that’s worth", text: "Type in how much you buy and it works out the saving for a month." },
+              { title: "It waits for your price", text: "Say “tell me at ₹270” and it tells you when a shop gets there." },
+              { title: "It remembers", text: "Ninety days of prices show whether today’s offer is really one." },
+            ],
+          },
+          {
+            heading: "Reading prices politely",
+            paragraphs: [
+              "Every shop writes its prices differently, so the tracker looks in the most dependable places first and says when it isn’t sure. It follows each shop’s rules for robots. Where a shop has an official price feed, a real tracker would use that.",
+            ],
+          },
+          {
+            heading: "What a real version would add",
+            paragraphs: ["A check every morning, a message when something hits your price, and a history that keeps growing."],
+          },
+        ],
+        closing: "It can watch what you buy, what your competitors charge, or whether your own products are priced right on a marketplace.",
+      },
+    },
+    {
       slug: "kettle-and-crumb",
       name: "Kettle & Crumb",
       kind: "Café website",
       label: "Demo project for a made-up café",
+      onLine: true,
       summary:
         "A one-page site for an Irani-style café in Pune. The menu reads like a painted price board, the page knows whether the café is open right now, and ordering starts with one tap on WhatsApp.",
       tech: "Next.js, TypeScript and Tailwind CSS",
@@ -861,6 +1185,243 @@ export const site: Site = {
           "The same approach works for a bakery, salon, clinic or any local business whose customers find it on their phones.",
       },
     },
+    {
+      slug: "kahaan-gaya",
+      name: "Kahaan Gaya",
+      kind: "An expense bot for Telegram",
+      label: "Demo project for a made-up home baker",
+      summary:
+        "The name means “where did it go?” Text it “450 petrol” or “chai 20, samosa 30” and it’s written down, sorted and added up. Ask “how much on travel?” and it tells you. Accountants get a spreadsheet.",
+      tech: "Next.js, TypeScript and the Telegram Bot API",
+      liveUrl: demo("https://kahaan-gaya.vercel.app"),
+      desktop: {
+        src: kahaanDesktop,
+        alt: "Kahaan Gaya on a laptop: a chat beside a metal rack of coloured tickets, one pad for each kind of spending",
+      },
+      phone: { src: kahaanPhone, alt: "The chat on a phone: “450 petrol” answered with “Got it: Petrol, ₹450 (Travel)”" },
+      caseStudy: {
+        title: "An expense book you text",
+        description: "A Telegram bot that writes down what a small business spends and answers questions about it.",
+        notice:
+          "This is a demo project. The home baker and the spending are made up. The web page runs the same code as the Telegram bot, which isn’t open to the public yet.",
+        intro:
+          "A home baker buys flour, pays the helper, takes an auto, and means to write it all down later. Later never comes. At the end of the month there’s less money than there should be.",
+        sidePhoto: { src: kahaanPhoneRack, alt: "The ticket rack on a phone, with the month’s spending in six coloured pads" },
+        sections: [
+          {
+            heading: "What it does",
+            points: [
+              { title: "You text it like a friend", text: "It works out the amount, the day and the kind of spending, even from “kal 500 sabzi”." },
+              { title: "It answers questions", text: "“How much on travel?” or just “month”." },
+              { title: "Mistakes are easy to fix", text: "Send “undo”." },
+              { title: "The accountant gets a spreadsheet", text: "Send “export”." },
+            ],
+          },
+          {
+            heading: "Why a chat and not an app",
+            paragraphs: [
+              "People already have a chat open. An accounts app has to be found, opened, signed into and filled in, and that’s why it gets skipped. Here the list lives in a pinned message in the person’s own chat, so there’s nothing to sign up for.",
+            ],
+          },
+          {
+            heading: "What a real version would add",
+            paragraphs: ["Several people on one list, photos of bills, months of history and a link to your accounting software."],
+          },
+        ],
+        closing: "The same idea works for daily sales from each branch, staff attendance, stock counts or orders.",
+      },
+    },
+    {
+      slug: "dhobi-list",
+      name: "Dhobi List",
+      kind: "A spreadsheet cleaner, free to use",
+      label: "Demo project, and a free tool",
+      summary:
+        "Paste a messy customer list. It comes back with one style of name, phone number and date, and nobody in it twice. You see every change, and it never leaves your browser.",
+      tech: "Next.js, TypeScript and Tailwind CSS",
+      liveUrl: demo("https://dhobi-list.vercel.app"),
+      desktop: {
+        src: dhobiDesktop,
+        alt: "Dhobi List on a laptop: a cleaned customer list with the old values crossed out and doubtful cells in yellow",
+      },
+      phone: { src: dhobiPhone, alt: "Dhobi List on a phone, with the headline “Put your list in the wash”" },
+      caseStudy: {
+        title: "A messy spreadsheet, washed",
+        description: "A free tool that tidies customer lists, finds people entered twice and shows every change.",
+        notice: "This is a demo project that’s also a free tool. The sample shop and its customers are made up, but it works on a real list.",
+        intro:
+          "Every small business has the spreadsheet. Three people typed into it over four years. Meera is in it twice, once in capitals. You can’t send one message to everybody until someone spends a weekend fixing it.",
+        sidePhoto: { src: dhobiPhoneClean, alt: "The cleaned list on a phone, with one row marked as merged into another" },
+        sections: [
+          {
+            heading: "What it does",
+            points: [
+              { title: "Paste it and it’s done", text: "A list of 20,000 rows took under a second in testing." },
+              { title: "It finds people entered twice", text: "“M. Chauhan” and “MEERA CHAUHAN” with the same number become one row. Two people who share a family phone don’t." },
+              { title: "It doesn’t guess", text: "30 February isn’t a date, so it’s marked for you to check." },
+              { title: "Your list stays with you", text: "It’s cleaned inside your own browser and never uploaded." },
+            ],
+          },
+          {
+            heading: "Why it looks this way",
+            paragraphs: [
+              "A dhobi washes clothes for a living, and a dhobi list is the note that goes with the bundle. The settings are a care label, and turning one off crosses out its symbol, the way “do not iron” looks on a shirt.",
+            ],
+          },
+          {
+            heading: "What a paid job would add",
+            paragraphs: [
+              "Your own rules, such as sizes or product codes. Files that arrive every week and clean themselves. Or a list reshaped into exactly what your new software accepts.",
+            ],
+          },
+        ],
+        closing: "If the same file needs fixing every week, it can fix itself.",
+      },
+    },
+    {
+      slug: "mergyn",
+      name: "Mergyn",
+      kind: "For people learning to code",
+      label: "A HeadScratch product",
+      product: { status: "Live" },
+      summary:
+        "Learn by building, not by watching. Pick a track, build the project, send in your code and get it scored with written feedback. Then take on real problems from open-source projects, and share a profile that shows your work.",
+      tech: "Next.js, Express, MongoDB, Postgres and Redis",
+      liveUrl: "https://mergyn.vercel.app",
+      desktop: {
+        src: mergynDesktop,
+        alt: "Mergyn’s home page on a laptop, with the headline “Build Real Skills. Prove Them Publicly.” above a sample code review",
+      },
+      phone: {
+        src: mergynPhone,
+        alt: "The same Mergyn home page on a phone",
+      },
+      caseStudy: {
+        title: "Mergyn, a place to learn by building",
+        description: "A learning platform with scored projects, AI feedback and a guide to any GitHub project.",
+        notice:
+          "This is HeadScratch’s own product, not client work. The scores in the pictures are samples, and you need an account to see past the home page.",
+        intro:
+          "Watching tutorials feels like progress until you have to build something. Mergyn gives learners projects to build, then tells them what’s good and what to fix.",
+        sidePhoto: {
+          src: mergynPhoneReview,
+          alt: "A sample review on a phone, with scores for code quality, architecture, readability, requirements and originality",
+        },
+        sections: [
+          {
+            heading: "What’s inside",
+            points: [
+              {
+                title: "Projects in order",
+                text: "Learning tracks go from easy to hard, with the resources needed for each step.",
+              },
+              {
+                title: "Feedback on every project",
+                text: "Automatic checks measure the code itself, then AI reviews it. Learners get five scores and a written explanation.",
+              },
+              {
+                title: "Real problems to solve",
+                text: "Contests use open issues from real open-source projects, with a leaderboard.",
+              },
+              {
+                title: "A guide to any GitHub project",
+                text: "Load a project, browse its files and ask an AI guide what the code does.",
+              },
+              {
+                title: "A page to show employers",
+                text: "Each learner gets a public profile backed by the work they’ve had scored.",
+              },
+            ],
+          },
+          {
+            heading: "Why it matters for your business",
+            paragraphs: [
+              "You probably don’t need a coding school. But the same parts sit behind a staff portal, a members’ area, a course site or a tool that reads documents and answers questions about them.",
+            ],
+          },
+          {
+            heading: "For the technically curious",
+            paragraphs: [
+              "The site is built with Next.js and the server with Express. MongoDB and Postgres hold the data, and a Redis queue handles scoring in the background. If no AI service is available, a review says so instead of inventing a score.",
+            ],
+          },
+        ],
+        closing: "If you need logins, a dashboard or AI that works with your own information, tell me what it should do.",
+      },
+    },
+    {
+      slug: "pariharak",
+      name: "Pariharak",
+      kind: "An Android app for thinking things through",
+      label: "A HeadScratch product",
+      product: { status: "Being built, not on Google Play yet" },
+      summary:
+        "Write down what’s troubling you, and one calm teacher answers in plain words. It draws on the Gita, the Buddha, the Stoics and other old traditions, and leaves you with something small to do today.",
+      tech: "Flutter and Supabase",
+      phone: {
+        src: pariharakPhone,
+        alt: "Pariharak on a phone: someone says they feel left behind by Instagram, and the answer begins with the Gita, the Buddha and Marcus Aurelius",
+      },
+      phone2: {
+        src: pariharakPhonePractice,
+        alt: "The end of the same answer, with a five-minute practice for today and buttons to copy or save it",
+      },
+      caseStudy: {
+        title: "Pariharak, old wisdom for today’s problems",
+        description: "An Android app where one calm teacher answers life’s problems using the Gita, the Buddha, the Stoics and more.",
+        notice:
+          "This is HeadScratch’s own product and it’s still being built, so you can’t download it yet. It’s for reflection. It isn’t therapy or medical advice. The answer in the pictures is a real one, from one of its test questions.",
+        intro:
+          "When something’s bothering you, the advice online is either a slogan or a three-hour lecture. People have been thinking about the same troubles for thousands of years. Pariharak makes that easy to reach at eleven at night.",
+        sidePhoto: {
+          src: pariharakPhoneHelp,
+          alt: "The screen headed “You are not alone”, with the free Tele-MANAS helpline number for India and a link for other countries",
+        },
+        sections: [
+          {
+            heading: "What makes it different",
+            points: [
+              {
+                title: "One voice, many traditions",
+                text: "You don’t get a panel of characters. One teacher brings together the Gita, the Buddha, the Stoics, Western philosophy and psychology, and says whose idea is whose.",
+              },
+              {
+                title: "It never plays God",
+                text: "It won’t pretend to be Krishna, the Buddha or anyone else. It explains their ideas in its own words.",
+              },
+              {
+                title: "It ends with something to do",
+                text: "The aim is one small practice for today, so you leave with more than a nice thought.",
+              },
+              {
+                title: "Save what helps",
+                text: "Keep an answer on your phone and come back to it.",
+              },
+            ],
+          },
+          {
+            heading: "Safety comes first",
+            paragraphs: [
+              "If someone writes that they might be in danger, the app doesn’t answer with philosophy. It shows free helplines instead. That check runs on the phone before anything is sent, and again on the server.",
+            ],
+          },
+          {
+            heading: "A library it’s allowed to use",
+            paragraphs: [
+              "Its library holds 15 older works whose copyright has ended, checked for both India and the US and split into 4,880 short passages. For thinkers still in copyright, it uses notes written specially for the app.",
+            ],
+          },
+          {
+            heading: "Where it stands",
+            paragraphs: [
+              "Asking, answering, saving and the safety check work today. Next come linking the library to every answer, a daily reflection, and testing before it goes on Google Play.",
+            ],
+          },
+        ],
+        closing:
+          "The same parts suit an app that answers from your own handbook, course or product guide. Tell me what it should know.",
+      },
+    },
   ],
 
   pricing: {
@@ -933,6 +1494,7 @@ export const site: Site = {
 
   caseStudyPage: {
     back: "Back to all work",
+    backToProducts: "Back to products",
     closingHeading: "Want something like this?",
     next: "Next project",
   },
@@ -943,5 +1505,5 @@ export const site: Site = {
     link: "Go to the home page",
   },
 
-  footer: "Websites and simple tools for small businesses, by Priyanshu.",
+  footer: "Custom websites, apps and tools for small businesses, by Priyanshu.",
 };

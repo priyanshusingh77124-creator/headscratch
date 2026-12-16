@@ -2,7 +2,7 @@
 
 **Live site:** [headscratch.vercel.app](https://headscratch.vercel.app)
 
-> **This is my own site, not client work.** HeadScratch is the name I freelance under. It shows one real project (a psychologist’s booking site), my own product (Mergyn) and two demos for made-up businesses: a GST invoice book (Laal Bahi) and a café site (Kettle & Crumb).
+> **This is my own site, not client work.** HeadScratch is the name I freelance under. It shows one real project (a psychologist’s booking site), two products of my own (Mergyn and Pariharak) and seven demos for made-up businesses.
 
 ## The idea
 
@@ -14,11 +14,13 @@ Most small-business owners don't go looking for "a web application". They have a
 - **Shows proof first.** Finished projects hang from the line at the top of the page, so nobody has to scroll to find them.
 - **Checks your website for free.** Type in an address and it marks 12 things, such as whether the page is set up for phones and whether Google can read it.
 - **Lets people try things.** Five services have a small working version on the page: book a slot, ask a chatbot, work out GST, tidy a messy list, log an expense.
+- **Speaks to your kind of business.** Clinics, cafés, guesthouses, shops, classes and app ideas each have a page with only what matters to them.
+- **Shows that every design is different.** One made-up tailor, drawn three ways. Pick a look and the same words change completely.
 - **Shows finished work.** Each project can be opened on a phone and has its own case study.
 - **Is upfront about price.** Starting prices are on the page, with what makes a job cost more.
 - **Helps people who already have a site.** A plain list covers what can be added to it.
 - **Is honest about what's ready.** The small versions say they are pretend, and demo work is labelled as demo work.
-- **Makes contact easy.** Pick a problem and the site writes the first message, ready to send on WhatsApp or by email.
+- **Makes contact easy.** Type the headache into the box at the top, or pick a problem and the site writes the first message, ready to send on WhatsApp or by email.
 
 ## How it looks, and why
 

@@ -30,8 +30,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <>
       <article className="mx-auto max-w-6xl px-5 pt-4 pb-20 sm:px-8 sm:pb-28">
-        <Link href="/#work" className="inline-block py-2 font-semibold text-ink underline decoration-2 underline-offset-4">
-          {site.caseStudyPage.back}
+        <Link
+          href={project.product ? "/#products" : "/#work"}
+          className="inline-block py-2 font-semibold text-ink underline decoration-2 underline-offset-4"
+        >
+          {project.product ? site.caseStudyPage.backToProducts : site.caseStudyPage.back}
         </Link>
         <h1 className="mt-4 max-w-[16ch] text-[2.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance sm:text-6xl">
           {study.title}
@@ -44,15 +47,23 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <p className="mt-4 text-pencil">
           {site.work.techLabel} {project.tech}
         </p>
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener"
-          className={`${buttonClass} mt-6 bg-ink text-white hover:bg-night`}
-        >
-          {site.work.liveLabel}
-          <span className="sr-only"> {site.newTab}</span>
-        </a>
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener"
+            className={`${buttonClass} mt-6 bg-ink text-white hover:bg-night`}
+          >
+            {site.work.liveLabel}
+            <span className="sr-only"> {site.newTab}</span>
+          </a>
+        ) : (
+          project.product && (
+            <p className="mt-6 font-bold">
+              <mark className="bg-marker px-2 py-1 text-night">{project.product.status}</mark>
+            </p>
+          )
+        )}
 
         <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_20rem] lg:items-start lg:gap-20">
           <div className="space-y-14">

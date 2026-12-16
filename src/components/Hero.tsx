@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { forBids, site } from "@/data/site";
-import { ContactButton } from "./ContactButton";
+import { HeroAsk } from "./HeroAsk";
 import { HungWork } from "./HungWork";
 import { Scribble } from "./Scribble";
 import { buttonClass } from "./styles";
@@ -25,21 +25,13 @@ export function Hero() {
           </div>
           <div className="order-1 mt-5 lg:order-none lg:col-start-1 lg:row-start-2 lg:mt-4">
             <p className="max-w-[38ch] text-xl leading-normal text-pretty">{hero.intro}</p>
-            <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <div className="mt-6">
               {forBids ? (
                 <Link href="/#work" className={`${buttonClass} bg-ink text-white hover:bg-night`}>
                   {hero.workCta}
                 </Link>
               ) : (
-                <>
-                  <ContactButton />
-                  <Link
-                    href="/#work"
-                    className="px-2 py-3 text-center whitespace-nowrap font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-night"
-                  >
-                    {hero.workCta}
-                  </Link>
-                </>
+                <HeroAsk copy={hero.ask} contact={site.contact} newTab={site.newTab} />
               )}
             </div>
           </div>

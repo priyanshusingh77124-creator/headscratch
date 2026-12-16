@@ -4,8 +4,8 @@ import { whatsappHref } from "@/lib/links";
 import { buttonClass } from "./styles";
 
 /** Opens WhatsApp when a number is set; otherwise goes to the contact section. */
-export function ContactButton() {
-  const href = whatsappHref(site.contact);
+export function ContactButton({ message }: { message?: string }) {
+  const href = whatsappHref(site.contact, message);
   const classes = `${buttonClass} bg-ink text-white hover:bg-night`;
   if (!href) {
     return (

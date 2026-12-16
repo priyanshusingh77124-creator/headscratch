@@ -1,6 +1,6 @@
 # HeadScratch
 
-Portfolio site for HeadScratch: websites and simple tools for small businesses, by Priyanshu.
+Portfolio site for HeadScratch: custom websites, apps and tools for small businesses, by Priyanshu.
 
 **Live:** https://headscratch.vercel.app
 
@@ -22,7 +22,8 @@ npm run dev
 Everything on the site is in `src/data/site.ts`.
 
 - **Contacts:** `contact.whatsapp` (with country code), `contact.email` and `contact.profiles`. Anything left empty is not shown.
-- **New project:** add it to `projects` with screenshots in `public/images/`, set its `label` (demo, real or own product), then set `link` on the matching service. `scores` is optional. Its case study page is created automatically at `/work/<slug>`.
+- **New project:** add it to `projects` with screenshots in `public/images/`, set its `label` (demo, real or own product), then set `links` on the matching service. `onLine: true` hangs it from the line at the top; four fit. `scores` is optional. Its case study page is created automatically at `/work/<slug>`.
+- **Pages for one kind of business:** `audiences` makes `/for/clinics`, `/for/cafes`, `/for/guesthouses`, `/for/shops`, `/for/classes` and `/for/app-ideas`. Link to the right one when you write to a business.
 
 - **Prices:** the "from" prices and what affects them are in `pricing`. Extras for existing websites are in `addOns`.
 - **Small tools:** the wording, prices and example rows for the "Try a small version" tools are in `tries`.
@@ -36,13 +37,15 @@ Everything on the site is in `src/data/site.ts`.
 
 ## Copy for freelance sites
 
-Upwork and others don't allow contact details before a contract. Building with `NEXT_PUBLIC_FOR_BIDS=1` leaves out the phone number, email, prices and contact form, hides the site from search engines, and opens the demos with `?plain`, which hides their contact links. It's meant for a second Vercel project, `headscratch-work`.
+Upwork and others don't allow contact details before a contract. Building with `NEXT_PUBLIC_FOR_BIDS=1` leaves out the phone number, email, prices and contact form, hides the site from search engines, and opens the demos with `?plain`, which hides their contact links. It's published at https://headscratch-work.vercel.app, a second Vercel project called `headscratch-work`.
 
 ## Deploy
 
 ```bash
 npx vercel deploy --prod
 ```
+
+To publish the copy for freelance sites, set `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` to the `headscratch-work` project (`npx vercel project inspect headscratch-work` shows the ID), then run the same command with `--build-env NEXT_PUBLIC_FOR_BIDS=1`. Publish both after every change.
 
 The Vercel project `headscratch` is not connected to GitHub, so pushes do not deploy by themselves.
 

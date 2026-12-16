@@ -9,7 +9,7 @@ const hang = ["h-5 -rotate-1", "h-9 rotate-[0.8deg]", "h-4 -rotate-[0.6deg]", "h
 export function HungWork() {
   return (
     <ul aria-label={site.hero.hungLabel} className="flex gap-4 sm:gap-6 lg:gap-5">
-      {site.projects.map((p, i) => {
+      {site.projects.filter((p) => p.onLine).map((p, i) => {
         const [drop, tilt] = hang[i % hang.length].split(" ");
         return (
           <li key={p.slug} className="w-[38vw] max-w-40 shrink-0 sm:w-auto sm:max-w-none sm:flex-1">

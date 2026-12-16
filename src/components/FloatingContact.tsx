@@ -23,17 +23,19 @@ export function FloatingContact({ href, label, newTab }: { href: string; label: 
   }, [pathname]);
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      inert={covered}
-      className={`floating-contact fixed right-4 bottom-4 z-40 rounded-lg bg-marker px-5 py-3 font-semibold text-night ring-2 ring-night transition-[opacity,transform] duration-200 ease-snappy active:scale-[0.97] motion-reduce:transition-none sm:right-6 sm:bottom-6 ${
-        covered ? "pointer-events-none translate-y-3 opacity-0" : ""
-      }`}
-    >
-      {label}
-      <span className="sr-only"> {newTab}</span>
-    </a>
+    <aside aria-label={label}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        inert={covered}
+        className={`floating-contact fixed right-4 bottom-4 z-40 rounded-lg bg-marker px-5 py-3 font-semibold text-night ring-2 ring-night transition-[opacity,transform] duration-200 ease-snappy active:scale-[0.97] motion-reduce:transition-none sm:right-6 sm:bottom-6 ${
+          covered ? "pointer-events-none translate-y-3 opacity-0" : ""
+        }`}
+      >
+        {label}
+        <span className="sr-only"> {newTab}</span>
+      </a>
+    </aside>
   );
 }
