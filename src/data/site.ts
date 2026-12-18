@@ -112,6 +112,8 @@ export type Audience = {
   /** Follows "see what suits", so it starts with "a" */
   label: string;
   title: string;
+  /** Title in search results. It says plainly what's offered, so the heading on the page can stay playful. */
+  seoTitle: string;
   description: string;
   intro: string;
   /** Start of the WhatsApp message */
@@ -127,6 +129,23 @@ export type Site = {
   name: string;
   descriptor: string;
   description: string;
+  /** For search engines and AI assistants. Not shown on the page. */
+  seo: {
+    /** The home page's title in search results. Under 60 characters is best. */
+    title: string;
+    /** The home page's description in search results. Under 160 characters is best. {price} is filled in automatically. */
+    description: string;
+    /** What Priyanshu does, in the words people search with */
+    jobTitle: string;
+    /** Where clients can be */
+    areaServed: string[];
+    /** Skills and topics, so search engines and AI tools connect HeadScratch with them. Only things shown in the work. */
+    knowsAbout: string[];
+    /** Opening of /llms.txt, the summary written for AI assistants */
+    llmsIntro: string;
+    /** When the content last changed (YYYY-MM-DD). Goes in the sitemap; update it with real changes only. */
+    updated: string;
+  };
   skipLink: string;
   newTab: string;
   nav: NavLink[];
@@ -298,6 +317,33 @@ export const site: Site = {
   name: "HeadScratch",
   descriptor: "Custom websites, apps and tools for small businesses",
   description: `HeadScratch makes custom websites, web and mobile apps, online booking, chatbots and GST tools for small businesses${forBids ? "" : ", with clear starting prices"}.`,
+  seo: {
+    title: "Websites and apps for small businesses in India",
+    description: forBids
+      ? "Freelance web developer building fast websites, online booking, AI chatbots, GST invoice tools and custom apps for small businesses."
+      : "Freelance web developer in India. Fast websites, online booking, WhatsApp ordering, AI chatbots and GST invoice tools for small businesses, from {price}.",
+    jobTitle: "Freelance web and app developer",
+    areaServed: ["India", "Worldwide"],
+    knowsAbout: [
+      "Small business websites",
+      "Online booking systems",
+      "Online payments with Razorpay",
+      "AI chatbots",
+      "GST invoicing",
+      "WhatsApp ordering",
+      "Search engine optimisation",
+      "Website speed and accessibility",
+      "Finishing apps built with Lovable, Bolt or Replit",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Flutter",
+      "Supabase",
+    ],
+    llmsIntro:
+      "HeadScratch is the name Priyanshu, a freelance web and app developer in India, works under. Priyanshu builds custom websites, online booking, AI chatbots, GST invoice tools, small automations and custom web and phone apps for small businesses such as clinics, cafés, guesthouses, shops, tutors and people with an app idea. The person who replies to a message is the person who builds the project.",
+    updated: "2026-12-19",
+  },
   skipLink: "Skip to content",
   newTab: "(opens in a new tab)",
 
@@ -479,6 +525,7 @@ export const site: Site = {
       slug: "clinics",
       label: "a clinic",
       title: "Fewer phone calls for your clinic",
+      seoTitle: "Websites and online booking for clinics",
       description: "Online booking, reminders, payments and a clear website for clinics, dentists, physios and therapists.",
       intro: "Patients remember their appointment at eleven at night. Let them book, move and cancel by themselves, while you look after the one in the chair.",
       message: "Hi Priyanshu! I run a clinic and I’d like to talk about: ",
@@ -494,6 +541,7 @@ export const site: Site = {
       slug: "cafes",
       label: "a café or bakery",
       title: "More orders for your café, less typing",
+      seoTitle: "Websites and WhatsApp ordering for cafés and bakeries",
       description: "Websites, WhatsApp ordering, price tracking and expense bots for cafés, bakeries and small restaurants.",
       intro: "Someone nearby is hungry and looking at their phone. Show them the menu, tell them you’re open, and make ordering one tap.",
       message: "Hi Priyanshu! I run a café or bakery and I’d like to talk about: ",
@@ -509,6 +557,7 @@ export const site: Site = {
       slug: "guesthouses",
       label: "a guesthouse",
       title: "Answer your guests while you sleep",
+      seoTitle: "Chatbots and booking pages for guesthouses and homestays",
       description: "Chatbots, direct enquiries and booking pages for guesthouses, homestays and small hotels.",
       intro: "Guests write at midnight and book whoever replies first. That can be you, without staying up.",
       message: "Hi Priyanshu! I run a guesthouse and I’d like to talk about: ",
@@ -524,6 +573,7 @@ export const site: Site = {
       slug: "shops",
       label: "a shop or trade",
       title: "Get your evenings back from paperwork",
+      seoTitle: "GST invoices and payment reminders for small shops",
       description: "GST invoices, payment reminders, clean customer lists and supplier price tracking for shops and traders.",
       intro: "You sell all day and do the paperwork at night. Most of it is the same few jobs again and again, and those can mostly do themselves.",
       message: "Hi Priyanshu! I run a shop and I’d like to talk about: ",
@@ -539,6 +589,7 @@ export const site: Site = {
       slug: "classes",
       label: "a class or practice",
       title: "Fill your calendar, not your inbox",
+      seoTitle: "Booking and course sites for tutors, coaches and trainers",
       description: "Booking, payments, course sites and chatbots for tutors, coaches, trainers and therapists.",
       intro: "You’re good at teaching, coaching or listening. Fixing times and chasing fees is the part you’d rather skip.",
       message: "Hi Priyanshu! I run classes or a practice and I’d like to talk about: ",
@@ -554,6 +605,7 @@ export const site: Site = {
       slug: "app-ideas",
       label: "an app idea",
       title: "Take your app from almost to live",
+      seoTitle: "Finish your Lovable, Bolt or Replit app",
       description: "Finishing apps built with Lovable, Bolt or Replit, and building custom web and mobile apps from scratch.",
       intro: "Maybe it’s a sketch, or maybe an AI tool built most of it and then got stuck. Either way, tell me what it should do.",
       message: "Hi Priyanshu! I have an app I’d like help with: ",

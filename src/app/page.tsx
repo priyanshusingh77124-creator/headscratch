@@ -9,19 +9,18 @@ import { Pricing } from "@/components/Pricing";
 import { Process } from "@/components/Process";
 import { Products } from "@/components/Products";
 import { Services } from "@/components/Services";
+import { JsonLd } from "@/components/JsonLd";
 import { Work } from "@/components/Work";
 import { forBids } from "@/data/site";
-import { businessJsonLd } from "@/lib/seo";
+import { businessJsonLd, openGraphFor } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// llms.txt is a plain summary of the site for AI assistants
+export const metadata: Metadata = { alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } }, openGraph: openGraphFor("/") };
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={businessJsonLd()} />
       <Hero />
       <Work />
       <Make />

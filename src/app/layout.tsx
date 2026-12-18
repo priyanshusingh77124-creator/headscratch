@@ -5,15 +5,23 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { forBids, site } from "@/data/site";
 import { whatsappHref } from "@/lib/links";
+import { homeDescription, openGraphFor } from "@/lib/seo";
 import "./globals.css";
 
 const familjen = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.descriptor} | ${site.name}`, template: `%s | ${site.name}` },
-  description: site.description,
-  openGraph: { siteName: site.name, type: "website", locale: "en_IN" },
+  title: { default: `${site.seo.title} | ${site.name}`, template: `%s | ${site.name}` },
+  description: homeDescription(),
+  applicationName: site.name,
+  authors: [{ name: "Priyanshu", url: site.url }],
+  creator: "Priyanshu",
+  publisher: site.name,
+  category: "technology",
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: openGraphFor("/"),
+  twitter: { card: "summary_large_image" },
   // The copy for bids would only compete with the real site in search results
   ...(forBids && { robots: { index: false } }),
 };

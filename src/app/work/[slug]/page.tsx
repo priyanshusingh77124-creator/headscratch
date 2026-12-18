@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactButton } from "@/components/ContactButton";
+import { JsonLd } from "@/components/JsonLd";
 import { ProjectShots } from "@/components/ProjectShots";
 import { buttonClass } from "@/components/styles";
 import { forBids, site } from "@/data/site";
+import { openGraphFor, projectJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return site.projects.map((p) => ({ slug: p.slug }));
@@ -18,7 +20,8 @@ async function findProject(params: PageProps<"/work/[slug]">["params"]) {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug, caseStudy } = await findProject(params);
-  return { title: caseStudy.title, description: caseStudy.description, alternates: { canonical: `/work/${slug}` } };
+  const path = `/work/${slug}`;
+  return { title: caseStudy.title, description: caseStudy.description, alternates: { canonical: path }, openGraph: openGraphFor(path, "article") };
 }
 
 const h2 = "text-3xl leading-tight font-bold sm:text-4xl";
@@ -29,6 +32,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const next = site.projects[(site.projects.indexOf(project) + 1) % site.projects.length];
   return (
     <>
+      <JsonLd data={projectJsonLd(project)} />
       <article className="mx-auto max-w-6xl px-5 pt-4 pb-20 sm:px-8 sm:pb-28">
         <Link
           href={project.product ? "/#products" : "/#work"}

@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AudienceLinks } from "@/components/AudienceLinks";
 import { ContactButton } from "@/components/ContactButton";
+import { JsonLd } from "@/components/JsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
 import { forBids, site } from "@/data/site";
 import { formatINR } from "@/lib/format";
+import { audienceJsonLd, openGraphFor } from "@/lib/seo";
 
 export function generateStaticParams() {
   return site.audiences.map((a) => ({ business: a.slug }));
@@ -17,8 +19,9 @@ async function findAudience(params: PageProps<"/for/[business]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/for/[business]">): Promise<Metadata> {
-  const { slug, title, description } = await findAudience(params);
-  return { title, description, alternates: { canonical: `/for/${slug}` } };
+  const { slug, seoTitle, description } = await findAudience(params);
+  const path = `/for/${slug}`;
+  return { title: seoTitle, description, alternates: { canonical: path }, openGraph: openGraphFor(path) };
 }
 
 const h2 = "text-4xl leading-tight font-bold tracking-[-0.01em] sm:text-5xl";
@@ -30,6 +33,7 @@ export default async function BusinessPage({ params }: PageProps<"/for/[business
   const projects = audience.projects.flatMap((slug) => site.projects.filter((p) => p.slug === slug));
   return (
     <>
+      <JsonLd data={audienceJsonLd(audience)} />
       <section data-has-contact className="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-20">
         <h1 className="max-w-[15ch] text-[2.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance sm:text-7xl">{audience.title}</h1>
         <p className="mt-6 max-w-[54ch] text-xl leading-normal text-pretty">{audience.intro}</p>
