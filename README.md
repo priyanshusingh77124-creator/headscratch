@@ -2,7 +2,7 @@
 
 Portfolio site for HeadScratch: custom websites, apps and tools for small businesses, by Priyanshu.
 
-**Live:** https://headscratch.vercel.app
+**Live:** https://headscratch.in
 
 ## Stack
 

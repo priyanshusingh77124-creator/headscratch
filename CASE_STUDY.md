@@ -1,6 +1,6 @@
 # Case study: the HeadScratch website
 
-**Live site:** [headscratch.vercel.app](https://headscratch.vercel.app)
+**Live site:** [headscratch.in](https://headscratch.in)
 
 > **This is my own site, not client work.** HeadScratch is the name I freelance under. It shows one real project (a psychologist’s booking site), two products of my own (Mergyn and Pariharak) and seven demos for made-up businesses.
 

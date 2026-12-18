@@ -294,7 +294,7 @@ export type Site = {
 };
 
 export const site: Site = {
-  url: forBids ? "https://headscratch-work.vercel.app" : "https://headscratch.vercel.app",
+  url: forBids ? "https://headscratch-work.vercel.app" : "https://headscratch.in",
   name: "HeadScratch",
   descriptor: "Custom websites, apps and tools for small businesses",
   description: `HeadScratch makes custom websites, web and mobile apps, online booking, chatbots and GST tools for small businesses${forBids ? "" : ", with clear starting prices"}.`,

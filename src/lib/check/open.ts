@@ -82,7 +82,7 @@ function request(url: URL, signal: AbortSignal, maxBytes: number, cookie: string
         lookup: publicLookup,
         signal,
         headers: {
-          "user-agent": "Mozilla/5.0 (compatible; HeadScratchCheck/1.0; +https://headscratch.vercel.app/check)",
+          "user-agent": "Mozilla/5.0 (compatible; HeadScratchCheck/1.0; +https://headscratch.in/check)",
           accept: "text/html,application/xhtml+xml,text/plain,application/xml;q=0.9,*/*;q=0.5",
           "accept-encoding": "gzip, deflate, br",
           "accept-language": "en",
