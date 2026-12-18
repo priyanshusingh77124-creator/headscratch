@@ -37,7 +37,7 @@ Everything on the site is in `src/data/site.ts`.
 
 ## Copy for freelance sites
 
-Upwork and others don't allow contact details before a contract. Building with `NEXT_PUBLIC_FOR_BIDS=1` leaves out the phone number, email, prices and contact form, hides the site from search engines, and opens the demos with `?plain`, which hides their contact links. It's published at https://headscratch-work.vercel.app, a second Vercel project called `headscratch-work`.
+Upwork and others don't allow contact details before a contract. Building with `NEXT_PUBLIC_FOR_BIDS=1` leaves out the phone number, email, prices and contact form, hides the site from search engines, and opens the demos with `?plain`, which hides their contact links. It's published at https://work.headscratch.in, a second Vercel project called `headscratch-work`.
 
 ## Deploy
 
