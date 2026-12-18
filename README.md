@@ -49,11 +49,25 @@ To publish the copy for freelance sites, set `VERCEL_ORG_ID` and `VERCEL_PROJECT
 
 The Vercel project `headscratch` is not connected to GitHub, so pushes do not deploy by themselves.
 
-## Lighthouse (live site, mobile, 2026-12-16)
+## Search engines and AI assistants
+
+- **Words for search results:** `seo` in `src/data/site.ts` holds the home page title and description, the skills listed for search engines, and the opening of `/llms.txt`. Each business page has a plain `seoTitle`, so its heading can stay playful. When content really changes, update `seo.updated`, because it goes in the sitemap.
+- **Structured data:** `src/lib/seo.ts` describes the business, Priyanshu, the services, prices, questions, case studies and the free check-up for Google and AI tools. It's built from `site.ts`, so it never says more than the pages do. Check it at https://validator.schema.org.
+- **`/llms.txt`:** a plain summary of the site for AI assistants, also built from `site.ts`. The copy for bids leaves out contact details and prices.
+- **Google Search Console:** the domain property `headscratch.in` is verified by a TXT record in GoDaddy DNS. Don't delete that record. Owners are Priyanshu’s personal Google account and headnscratcher@gmail.com.
+- **Bing, ChatGPT search, Copilot and others:** after a deploy that adds or changes pages, tell IndexNow. The key file is in `public/`.
+
+```bash
+curl -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" -d '{"host":"headscratch.in","key":"c5282dc8fd3089a8f87356e156682628","keyLocation":"https://headscratch.in/c5282dc8fd3089a8f87356e156682628.txt","urlList":["https://headscratch.in/"]}'
+```
+
+## Lighthouse (live site, mobile, 2026-12-19)
+
+The home page scores 100 for performance, accessibility, best practices and SEO. The other rows are from 2026-12-16.
 
 | Page | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Home | 97 | 100 | 100 | 100 |
+| Home | 100 | 100 | 100 | 100 |
 | Therapy with Dr. Adya | 99 | 100 | 100 | 100 |
 | Mergyn | 99 | 100 | 100 | 100 |
 | Laal Bahi | 97 | 100 | 100 | 100 |
