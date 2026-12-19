@@ -18,6 +18,9 @@ import haldiPhoneUnsure from "../../public/images/haldi-phone-unsure.jpg";
 import gannaDesktop from "../../public/images/ganna-desktop.jpg";
 import gannaPhone from "../../public/images/ganna-phone.jpg";
 import gannaPhoneDesk from "../../public/images/ganna-phone-desk.jpg";
+import neemDesktop from "../../public/images/neem-desktop.jpg";
+import neemPhone from "../../public/images/neem-phone.jpg";
+import neemPhoneTimes from "../../public/images/neem-phone-times.jpg";
 import butterDesktop from "../../public/images/butter-desktop.jpg";
 import butterPhone from "../../public/images/butter-phone.jpg";
 import butterPhoneChart from "../../public/images/butter-phone-chart.jpg";
@@ -614,7 +617,7 @@ export const site: Site = {
         { problem: "You’d like to be paid before they arrive.", answer: "Payment online as the last step of booking.", link: { href: "/work/therapy-with-dr-adya", label: "See a real one" } },
         { problem: "Patients can’t find your timings or fees.", answer: "A fast website with your treatments, fees, hours and directions. It asks for as little private information as it can." },
       ],
-      projects: ["ganna-dental", "therapy-with-dr-adya"],
+      projects: ["ganna-dental", "therapy-with-dr-adya", "neem-room"],
     },
     {
       slug: "cafes",
@@ -678,7 +681,7 @@ export const site: Site = {
         { problem: "New students all ask the same things.", answer: "A chatbot that knows your fees, batches and rules, and passes the rest to you.", link: { href: "/work/haldi-house", label: "See the chatbot" } },
         { problem: "People can’t tell what makes you different.", answer: "A website in your own words, with who you help, what it costs and how to start." },
       ],
-      projects: ["therapy-with-dr-adya", "mergyn"],
+      projects: ["therapy-with-dr-adya", "neem-room", "mergyn"],
     },
     {
       slug: "app-ideas",
@@ -1099,6 +1102,54 @@ export const site: Site = {
           },
         ],
         closing: "The same system suits salons, tutors, physios, photographers and anyone else who sells their time.",
+      },
+    },
+    {
+      slug: "neem-room",
+      name: "Neem Room",
+      kind: "Paid online booking for a practice",
+      label: "Demo project for a made-up counsellor",
+      summary:
+        "A website for a one-person practice where clients book and pay in one go. They pick a session, a free day and a time, then add their details. Try it right up to the payment step: in this demo nothing is charged.",
+      tech: "Next.js, Clerk, Supabase and Razorpay",
+      liveUrl: demo("https://neem-room.vercel.app"),
+      desktop: {
+        src: neemDesktop,
+        alt: "Neem Room on a laptop: four booking steps across the top, two sessions with their prices, and a summary of the booking on the right",
+      },
+      phone: { src: neemPhone, alt: "The Neem Room home page on a phone, with a neem branch behind the heading and a button to book a session" },
+      caseStudy: {
+        title: "Paid booking for a counsellor",
+        description: "A booking site for a one-person practice: clients choose a session and a time, and pay when they book.",
+        notice: "This is a demo project. Neem Room and its counsellor are made up, and bookings and payments are switched off.",
+        intro:
+          "A counsellor, coach or tutor sells an hour at a time. Every booking by phone means a call missed during a session, and every unpaid booking is an hour that may go empty.",
+        sidePhoto: { src: neemPhoneTimes, alt: "Choosing a time on a phone: a row of days, then half-hour start times, with 11 am picked" },
+        sections: [
+          {
+            heading: "What it does for the practice",
+            points: [
+              { title: "Clients book and pay together", text: "The fee is paid online as the last step, so a booked hour is a paid hour." },
+              { title: "One client per slot", text: "A time is held while someone pays. If they give up, it becomes free again." },
+              { title: "Only times that fit", text: "Working hours, breaks and a gap between sessions are kept. With Google Calendar connected, anything already in the diary is skipped too." },
+              { title: "Clients see their own bookings", text: "They sign in to see what’s coming up, and the practice sees every booking on a private page." },
+              { title: "Changes without a developer", text: "Words, prices, photos, events and reviews are edited from that private page." },
+            ],
+          },
+          {
+            heading: "Where it comes from",
+            paragraphs: [
+              "It runs on the same booking system as the psychologist’s site in my work, with a new look and every detail of that practice taken out. So it’s been used for real, not just built for show.",
+            ],
+          },
+          {
+            heading: "What your version would have",
+            paragraphs: [
+              "Your sessions, prices, photos and words. Payments into your own Razorpay account, your Google Calendar kept in step, and an email to you and your client for every booking.",
+            ],
+          },
+        ],
+        closing: "The same booking suits counsellors, coaches, tutors, consultants and anyone who sells an hour of their time.",
       },
     },
     {
@@ -1638,6 +1689,14 @@ export const site: Site = {
       changes: ["Your treatments, prices and how long each takes", "Your working hours and breaks", "Reminders that go out by themselves", "A small deposit, if you want one"],
       tier: "Medium",
       pitch: "online booking",
+    },
+    {
+      project: "neem-room",
+      title: "Paid online booking for a practice",
+      goodFor: "Counsellors, coaches, tutors, consultants and anyone who sells an hour of their time",
+      changes: ["Your sessions, prices and photos", "Payments into your own Razorpay account", "Your Google Calendar kept in step", "Emails to you and your client for every booking"],
+      tier: "Large",
+      pitch: "a booking site that takes payment",
     },
     {
       project: "haldi-house",
