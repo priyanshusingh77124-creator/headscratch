@@ -17,6 +17,7 @@ export function LinkMaker({ items, copy: c, newTab }: Props) {
   const [city, setCity] = useState("");
   const [slug, setSlug] = useState(items[0]?.slug ?? "");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   // null until edited by hand; changing the business, city or demo writes it afresh
   const [edited, setEdited] = useState<string | null>(null);
   const [copied, setCopied] = useState("");
@@ -33,7 +34,9 @@ export function LinkMaker({ items, copy: c, newTab }: Props) {
     : "";
   const message = edited ?? written;
   const digits = whatsappDigits(phone);
-  const whatsapp = link ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : "";
+  const whatsapp = link && digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : "";
+  const subject = c.emailSubject.replace("{name}", () => business);
+  const mail = link ? `mailto:${encodeURIComponent(email.trim())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}` : "";
 
   async function copy(text: string, what: string) {
     try {
@@ -66,6 +69,17 @@ export function LinkMaker({ items, copy: c, newTab }: Props) {
             </option>
           ))}
         </select>
+        <label htmlFor={`${id}-email`} className="mt-6 block font-bold">
+          {c.emailLabel}
+        </label>
+        <input
+          id={`${id}-email`}
+          type="email"
+          value={email}
+          maxLength={120}
+          onChange={(e) => setEmail(e.target.value)}
+          className={field}
+        />
         <label htmlFor={`${id}-phone`} className="mt-6 block font-bold">
           {c.phoneLabel}
         </label>
@@ -113,9 +127,8 @@ export function LinkMaker({ items, copy: c, newTab }: Props) {
               className={`${field} max-w-none`}
             />
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`${buttonClass} bg-ink text-white hover:bg-night`}>
-                {c.openWhatsapp}
-                <span className="sr-only"> {newTab}</span>
+              <a href={mail} className={`${buttonClass} bg-ink text-white hover:bg-night`}>
+                {c.openEmail}
               </a>
               <button
                 type="button"
@@ -124,6 +137,12 @@ export function LinkMaker({ items, copy: c, newTab }: Props) {
               >
                 {copied === "message" ? c.copied : c.copyMessage}
               </button>
+              {whatsapp && (
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="py-2 font-semibold text-ink underline decoration-2 underline-offset-4">
+                  {c.openWhatsapp}
+                  <span className="sr-only"> {newTab}</span>
+                </a>
+              )}
             </div>
           </>
         ) : (

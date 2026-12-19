@@ -39,7 +39,7 @@ Everything on the site is in `src/data/site.ts`.
 
 `/templates` shows the demos as starting points, from `templates` in `src/data/site.ts`. A visitor types their business name and every demo opens with it (`?for=Sharma+Sweets&city=Lucknow`). Each demo's `PreviewFor` component swaps the made-up name and leaves its "this is a demo" lines alone.
 
-`/make-link` is private: noindex, not in the sitemap and a 404 in the copy for bids. Type a business, pick a demo and it writes the preview link and a first WhatsApp message that says the details are made up. See `../guides/OUTREACH_PLAYBOOK.md` for how to use it.
+`/make-link` is private: noindex, not in the sitemap and a 404 in the copy for bids. Type a business, pick a demo and it writes the preview link and a first message, sent by email, that says the details are made up and makes it easy to say no. WhatsApp appears only once a number is typed, for people who have already agreed to hear from you. See `../guides/OUTREACH_PLAYBOOK.md` for how to use it.
 
 ## Copy for freelance sites
 

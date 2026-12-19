@@ -366,6 +366,9 @@ export type Site = {
     businessLabel: string;
     cityLabel: string;
     pickLabel: string;
+    emailLabel: string;
+    /** {name} is filled in */
+    emailSubject: string;
     phoneLabel: string;
     phoneHint: string;
     linkLabel: string;
@@ -374,6 +377,7 @@ export type Site = {
     copyLink: string;
     copyMessage: string;
     copied: string;
+    openEmail: string;
     openWhatsapp: string;
     openPreview: string;
     empty: string;
@@ -1728,23 +1732,26 @@ export const site: Site = {
     title: "Preview link maker",
     heading: "Make a preview link",
     intro:
-      "Private: nothing links here and search engines are told to skip it. Type the business, pick a demo, then send the link with the message.",
+      "Private: nothing links here and search engines are told to skip it. Send the link by email, through their contact form or in person. WhatsApp only once they’ve said yes to hearing from you.",
     businessLabel: "Business name",
     cityLabel: "City (optional)",
     pickLabel: "Demo",
-    phoneLabel: "Their WhatsApp number (optional)",
-    phoneHint: "Leave it empty to choose the chat yourself in WhatsApp.",
+    emailLabel: "Their email (optional)",
+    emailSubject: "A quick preview I made for {name}",
+    phoneLabel: "Their WhatsApp number, only if they’ve said yes",
+    phoneHint: "Cold WhatsApp messages can get your number blocked. Leave it empty until they agree.",
     linkLabel: "Preview link",
     messageLabel: "Message",
     messageHint: "Change anything before you send it.",
     copyLink: "Copy link",
     copyMessage: "Copy message",
     copied: "Copied",
+    openEmail: "Open in email",
     openWhatsapp: "Open in WhatsApp",
     openPreview: "Open the preview",
     empty: "Type a business name to make the link.",
     message:
-      "Hi! I’m Priyanshu from HeadScratch. I build websites and small tools for businesses{inCity}.\n\nI made a quick preview of what {pitch} could look like for {name}:\n{link}\n\nThe details in it are made up. If you like it, I can make it real with yours. Happy to answer any questions, and no pressure either way.",
+      "Hi! I’m Priyanshu from HeadScratch. I build websites and small tools for businesses{inCity}.\n\nI made a quick preview of what {pitch} could look like for {name}:\n{link}\n\nThe details in it are made up. If you like it, I can make it real with yours. More of my work: https://headscratch.in\n\nIf you’d rather not hear from me, just say so and I won’t write again.",
     inCity: " in {city}",
   },
 

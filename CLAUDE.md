@@ -16,7 +16,7 @@ Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-busi
 - `/check`: free website check-up. `/check?url=` is a shareable result. Only report what was really found.
 - `/work/[slug]`: one case study per entry in `projects`
 - `/templates`: the demos as starting points (`templates` in `site.ts`). A name box puts the visitor's business on every demo through `?for=&city=`, and "Make it yours" builds a WhatsApp or email brief. Prices come from `pricing.tiers`; a template without a `tier` says the price depends on the job.
-- `/make-link`: private, noindex, not in the sitemap or menu, and a 404 in the copy for bids. Makes a preview link and an honest first message for a cold WhatsApp.
+- `/make-link`: private, noindex, not in the sitemap or menu, and a 404 in the copy for bids. Makes a preview link and an honest first message. Email leads; WhatsApp shows only once a number is typed, for people who have said yes (cold WhatsApp risks a block on the number clients use).
 
 ## Design direction: "rough work"
 The rough-work margin of an Indian exam sheet: ballpoint on cool white paper, a pink margin rule, one highlighter.
