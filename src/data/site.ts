@@ -368,7 +368,7 @@ export const site: Site = {
     whatsappMessage: "Hi Priyanshu! Here’s what I need help with:",
     email: forBids ? "" : "headnscratcher@gmail.com",
     emailSubject: "A problem for HeadScratch",
-    profiles: [],
+    profiles: forBids ? [] : [{ label: "HeadScratch on LinkedIn", href: "https://www.linkedin.com/company/headscratch-in" }],
   },
 
   hero: {

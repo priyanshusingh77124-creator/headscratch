@@ -49,6 +49,14 @@ To publish the copy for freelance sites, set `VERCEL_ORG_ID` and `VERCEL_PROJECT
 
 The Vercel project `headscratch` is not connected to GitHub, so pushes do not deploy by themselves.
 
+## LinkedIn page
+
+[linkedin.com/company/headscratch-in](https://www.linkedin.com/company/headscratch-in) (`headscratch` was taken). The site links to it from the contact section, and it is listed in `sameAs` and `/llms.txt`, so search engines and AI assistants can tell the two belong to the same business.
+
+- Logo, banner and the HTML they were drawn from: `brand/linkedin/`. Re-render the PNGs from `logo.html` (800 × 800) and `banner.html` (2256 × 382) in a browser at that size.
+- About text: `brand/linkedin/about.txt`. Posts, with the image and date for each: `brand/linkedin/posts.md`.
+- The page speaks as HeadScratch. Keep founder announcements and personal profile links off it for now.
+
 ## Search engines and AI assistants
 
 - **Words for search results:** `seo` in `src/data/site.ts` holds the home page title and description, the skills listed for search engines, and the opening of `/llms.txt`. Each business page has a plain `seoTitle`, so its heading can stay playful. When content really changes, update `seo.updated`, because it goes in the sitemap.
