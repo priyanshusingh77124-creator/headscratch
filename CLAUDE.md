@@ -7,7 +7,7 @@ Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-busi
 
 ## Stack
 - Next.js 16 (App Router, TypeScript, Turbopack), Tailwind CSS v4 (tokens in `@theme` in `src/app/globals.css`)
-- No database or CMS. No animation or UI libraries. Client components only where something is interactive: the small tools in `src/components/tries/`, `MessageBuilder`, `HeroAsk`, `CheckUp` and `FloatingContact`. Client components get their wording as props and import only types from `site.ts`, so phones don't download the whole file. `htmlparser2` reads pages for the check-up. Deployed on Vercel.
+- No database or CMS. No animation or UI libraries. Client components only where something is interactive: the small tools in `src/components/tries/`, `MessageBuilder`, `HeroAsk`, `CheckUp`, `FloatingContact`, `Templates` and `LinkMaker`. Client components get their wording as props and import only types from `site.ts`, so phones don't download the whole file. `htmlparser2` reads pages for the check-up. Deployed on Vercel.
 - Read `node_modules/next/dist/docs/` before using a Next API.
 
 ## Pages
@@ -15,6 +15,8 @@ Priyanshu's freelance portfolio, trading as **HeadScratch**. It turns small-busi
 - `/for/[business]`: one page per entry in `audiences`, for linking to in cold messages
 - `/check`: free website check-up. `/check?url=` is a shareable result. Only report what was really found.
 - `/work/[slug]`: one case study per entry in `projects`
+- `/templates`: the demos as starting points (`templates` in `site.ts`). A name box puts the visitor's business on every demo through `?for=&city=`, and "Make it yours" builds a WhatsApp or email brief. Prices come from `pricing.tiers`; a template without a `tier` says the price depends on the job.
+- `/make-link`: private, noindex, not in the sitemap or menu, and a 404 in the copy for bids. Makes a preview link and an honest first message for a cold WhatsApp.
 
 ## Design direction: "rough work"
 The rough-work margin of an Indian exam sheet: ballpoint on cool white paper, a pink margin rule, one highlighter.

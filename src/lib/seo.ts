@@ -1,6 +1,7 @@
 import type { Audience, Project } from "@/data/site";
 import { forBids, site } from "@/data/site";
 import { formatINR } from "@/lib/format";
+import { templateItems } from "@/lib/templates";
 
 /**
  * Structured data (JSON-LD) that tells search engines and AI assistants who runs the site,
@@ -201,6 +202,48 @@ export function checkJsonLd() {
         provider: { "@id": businessId },
       },
       breadcrumbs([{ name: site.check.title, path: "/check" }]),
+    ],
+  };
+}
+
+/** The templates page: a list of demos that can be rebuilt for a business, with starting prices where they're fixed */
+export function templatesJsonLd() {
+  const url = `${site.url}/templates`;
+  const { templatesPage } = site;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#page`,
+        name: templatesPage.title,
+        description: templatesPage.description,
+        url,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": businessId },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: templateItems().map((t, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Service",
+              name: t.title,
+              description: `${t.goodFor}. Starts from the ${t.name} demo: ${t.changes.join(", ").toLowerCase()}.`,
+              url: t.demoUrl,
+              subjectOf: `${site.url}/work/${t.slug}`,
+              provider: { "@id": businessId },
+              ...(t.minPrice !== undefined && {
+                offers: {
+                  "@type": "Offer",
+                  priceSpecification: { "@type": "PriceSpecification", minPrice: t.minPrice, priceCurrency: "INR" },
+                },
+              }),
+            },
+          })),
+        },
+      },
+      breadcrumbs([{ name: templatesPage.title, path: "/templates" }]),
     ],
   };
 }

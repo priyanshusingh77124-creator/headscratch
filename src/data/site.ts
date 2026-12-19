@@ -123,6 +123,20 @@ export type Audience = {
   projects: string[];
 };
 
+export type Template = {
+  /** A demo in `projects`. Its name, demo link and phone picture are used. */
+  project: string;
+  /** What it becomes for the visitor */
+  title: string;
+  goodFor: string;
+  /** From the case study's "what a real version would add" */
+  changes: string[];
+  /** A name in `pricing.tiers`. Leave out when the price depends on the job. */
+  tier?: string;
+  /** For the preview message: "what {pitch} could look like for {name}" */
+  pitch: string;
+};
+
 export type Site = {
   /** Where this copy lives, without a slash at the end */
   url: string;
@@ -271,7 +285,7 @@ export type Site = {
       help: string;
     };
   };
-  work: { heading: string; intro: string; yours: { heading: string; text: string; link: string }; liveLabel: string; caseStudyLabel: string; techLabel: string };
+  work: { heading: string; intro: string; templatesLink: string; yours: { heading: string; text: string; link: string }; liveLabel: string; caseStudyLabel: string; techLabel: string };
   products: { heading: string; intro: string; caseStudyLabel: string };
   projects: Project[];
   pricing: {
@@ -306,6 +320,67 @@ export type Site = {
   };
   /** Shown instead of the contact section on the copy for bids */
   bidContact: { heading: string; text: string };
+  templates: Template[];
+  templatesPage: {
+    title: string;
+    description: string;
+    heading: string;
+    intro: string;
+    nameLabel: string;
+    nameHint: string;
+    cityLabel: string;
+    named: string;
+    goodForLabel: string;
+    changesLabel: string;
+    priceLabel: string;
+    priceAsk: string;
+    openDemo: string;
+    openNamed: string;
+    howItWorks: string;
+    pickThis: string;
+    form: {
+      heading: string;
+      intro: string;
+      pickLabel: string;
+      changesLabel: string;
+      changeOptions: string[];
+      businessLabel: string;
+      businessHint: string;
+      notesLabel: string;
+      notesHint: string;
+      messageLabel: string;
+      start: string;
+      startAny: string;
+      business: string;
+      change: string;
+      notes: string;
+      whatsappLabel: string;
+      emailLabel: string;
+    };
+    otherWays: string;
+  };
+  linkMaker: {
+    title: string;
+    heading: string;
+    intro: string;
+    businessLabel: string;
+    cityLabel: string;
+    pickLabel: string;
+    phoneLabel: string;
+    phoneHint: string;
+    linkLabel: string;
+    messageLabel: string;
+    messageHint: string;
+    copyLink: string;
+    copyMessage: string;
+    copied: string;
+    openWhatsapp: string;
+    openPreview: string;
+    empty: string;
+    /** {inCity}, {pitch}, {name} and {link} are filled in */
+    message: string;
+    inCity: string;
+  };
   floatingCta: string;
   caseStudyPage: { back: string; backToProducts: string; closingHeading: string; next: string };
   notFound: { heading: string; text: string; link: string };
@@ -466,7 +541,7 @@ export const site: Site = {
     heading: "What HeadScratch makes",
     intro: "Custom websites, apps and tools, each designed from a blank page for the business that asked.",
     items: [
-      { name: "Custom websites", text: "Built around your photos, your prices and your customers. No templates.", link: { href: "/work/kettle-and-crumb", label: "See a café’s" } },
+      { name: "Custom websites", text: "Built around your photos, your prices and your customers, never a bought theme.", link: { href: "/work/kettle-and-crumb", label: "See a café’s" } },
       { name: "Web apps", text: "Booking systems, dashboards, staff portals. They open in a browser, so there’s nothing to install.", link: { href: "/work/mergyn", label: "See Mergyn" } },
       { name: "Mobile apps", text: "Phone apps made with Flutter, which covers both Android and iPhone.", link: { href: "/work/pariharak", label: "See Pariharak" } },
       { name: "Online shops", text: "A catalogue, a basket, and payment by UPI or card. Or simply orders on WhatsApp." },
@@ -824,6 +899,7 @@ export const site: Site = {
   work: {
     heading: "Finished work to try",
     intro: "Open them on your phone. That’s where most of your customers will be.",
+    templatesLink: "Start from one of these demos",
     liveLabel: "Open the live site",
     caseStudyLabel: "Read the case study",
     techLabel: "Built with",
@@ -1540,6 +1616,136 @@ export const site: Site = {
   bidContact: {
     heading: "So, what’s the head-scratcher?",
     text: "Message me on the site where you found this link. Tell me what’s tangled and I’ll reply there with a plan and a price.",
+  },
+
+  templates: [
+    {
+      project: "kettle-and-crumb",
+      title: "A café, bakery or sweet shop website",
+      goodFor: "Cafés, bakeries, sweet shops, cloud kitchens and small restaurants",
+      changes: ["Your menu and prices", "Your photos and colours", "Your opening hours and address", "Orders that come to your own WhatsApp"],
+      tier: "Small",
+      pitch: "a website with WhatsApp ordering",
+    },
+    {
+      project: "ganna-dental",
+      title: "Online booking for a clinic",
+      goodFor: "Dentists, doctors, physios, salons and anyone who works by the appointment",
+      changes: ["Your treatments, prices and how long each takes", "Your working hours and breaks", "Reminders that go out by themselves", "A small deposit, if you want one"],
+      tier: "Medium",
+      pitch: "online booking",
+    },
+    {
+      project: "haldi-house",
+      title: "A chatbot that answers from your own notes",
+      goodFor: "Guesthouses, homestays, hotels, coaching classes and shops that hear the same questions every day",
+      changes: ["Your notes, in your own words", "Your look", "Answers on your website or on WhatsApp", "A monthly limit, so the AI bill can’t surprise you"],
+      tier: "Large",
+      pitch: "a chatbot that answers your guests",
+    },
+    {
+      project: "laal-bahi",
+      title: "GST invoices and payment reminders",
+      goodFor: "Shops, wholesalers, workshops and anyone who sends GST bills",
+      changes: ["Your GST details and invoice numbers", "Your products and rates", "Reminders in your words, in English or Hindi", "Logins, so your staff can use it too"],
+      tier: "Medium",
+      pitch: "a GST invoice book",
+    },
+    {
+      project: "butter-watch",
+      title: "A price tracker for your suppliers",
+      goodFor: "Bakeries, restaurants and shops that buy the same things every week",
+      changes: ["Your items and your suppliers", "A check every morning", "A message when something reaches your price"],
+      pitch: "a supplier price tracker",
+    },
+    {
+      project: "kahaan-gaya",
+      title: "An expense bot on Telegram",
+      goodFor: "Home businesses, shopkeepers and anyone who means to write it all down later",
+      changes: ["Your own kinds of spending", "Several people on one list", "Photos of bills", "A link to your accounting software"],
+      pitch: "an expense bot",
+    },
+    {
+      project: "dhobi-list",
+      title: "A clean-up for messy customer lists",
+      goodFor: "Any business with a spreadsheet that several people have typed into",
+      changes: ["Your own rules, such as sizes or product codes", "Files that arrive every week and clean themselves", "A list reshaped for the software you’re moving to"],
+      pitch: "a tool that cleans your customer list",
+    },
+  ],
+
+  templatesPage: {
+    title: "Website and app templates for small businesses",
+    description:
+      "Working demos for cafés, clinics, guesthouses and shops. See one with your business name on it, then have it rebuilt with your own menu, prices and photos.",
+    heading: "Start from a demo that already works",
+    intro:
+      "Each of these is a working demo for a made-up business. Pick the one closest to yours and tell me what to change. I rebuild it with your name, prices, photos and contact details, so you start from something tested and still end up with your own.",
+    nameLabel: "Your business name",
+    nameHint: "Type it to see every demo with your name on it.",
+    cityLabel: "City (optional)",
+    named: "Every demo below now opens with {name} on it.",
+    goodForLabel: "Good for",
+    changesLabel: "What becomes yours",
+    priceLabel: "Price",
+    priceAsk: "Depends on the job. You’ll have an exact price before any work starts.",
+    openDemo: "Open the demo",
+    openNamed: "Open it with {name} on it",
+    howItWorks: "How it works",
+    pickThis: "Make this one mine",
+    form: {
+      heading: "Make it yours",
+      intro: "Pick a demo and tick what should change. I’ll start the message for you, and you can edit it before you send it.",
+      pickLabel: "Which demo?",
+      changesLabel: "What should be yours?",
+      changeOptions: [
+        "My business name and logo",
+        "My menu, services or prices",
+        "My photos",
+        "My colours",
+        "My phone number and address",
+        "Online payments",
+        "A Hindi version",
+        "My own web address",
+      ],
+      businessLabel: "Your business and city",
+      businessHint: "Optional, for example: a bakery in Thane",
+      notesLabel: "Anything else?",
+      notesHint: "Optional, for example: we also take catering orders",
+      messageLabel: "Your message",
+      start: "Hi Priyanshu! I’d like {template} made for my business.",
+      startAny: "Hi Priyanshu! I’d like one of your demos made for my business.",
+      business: "Business: {business}",
+      change: "Make these mine: {changes}",
+      notes: "Also: {notes}",
+      whatsappLabel: "Send it on WhatsApp",
+      emailLabel: "Email it instead",
+    },
+    otherWays: "None of these close? Most work starts from a blank page.",
+  },
+
+  linkMaker: {
+    title: "Preview link maker",
+    heading: "Make a preview link",
+    intro:
+      "Private: nothing links here and search engines are told to skip it. Type the business, pick a demo, then send the link with the message.",
+    businessLabel: "Business name",
+    cityLabel: "City (optional)",
+    pickLabel: "Demo",
+    phoneLabel: "Their WhatsApp number (optional)",
+    phoneHint: "Leave it empty to choose the chat yourself in WhatsApp.",
+    linkLabel: "Preview link",
+    messageLabel: "Message",
+    messageHint: "Change anything before you send it.",
+    copyLink: "Copy link",
+    copyMessage: "Copy message",
+    copied: "Copied",
+    openWhatsapp: "Open in WhatsApp",
+    openPreview: "Open the preview",
+    empty: "Type a business name to make the link.",
+    message:
+      "Hi! I’m Priyanshu from HeadScratch. I build websites and small tools for businesses{inCity}.\n\nI made a quick preview of what {pitch} could look like for {name}:\n{link}\n\nThe details in it are made up. If you like it, I can make it real with yours. Happy to answer any questions, and no pressure either way.",
+    inCity: " in {city}",
   },
 
   floatingCta: "WhatsApp me",

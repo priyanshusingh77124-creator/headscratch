@@ -1,4 +1,5 @@
 import { forBids, site } from "@/data/site";
+import { templateItems } from "@/lib/templates";
 import { formatINR } from "@/lib/format";
 import { homeDescription } from "@/lib/seo";
 
@@ -41,6 +42,10 @@ export function GET() {
     const extra = [p.liveUrl && `Try it: <${p.liveUrl}>`, p.product && `Status: ${p.product.status}`].filter(Boolean).join(". ");
     lines.push(`- [${p.name}](${link(`/work/${p.slug}`)}) (${p.label}). ${p.summary} Built with ${p.tech}.${extra ? ` ${extra}.` : ""}`);
   }
+  lines.push("");
+
+  lines.push("## Start from a demo", "", `[${site.templatesPage.title}](${link("/templates")}): ${site.templatesPage.description}`, "");
+  for (const t of templateItems()) lines.push(`- ${t.title}, from the ${t.name} demo <${t.demoUrl}>. Good for: ${t.goodFor}. Price: ${t.price}`);
   lines.push("");
 
   lines.push("## Free tool", "", `- [${check.title}](${link("/check")}): ${check.description}`, "");

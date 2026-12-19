@@ -35,6 +35,12 @@ Everything on the site is in `src/data/site.ts`.
 - `src/lib/check/address.ts` decides which addresses may be opened. `open.ts` fetches the page and refuses private network addresses at every step. `analyse.ts` marks it.
 - The wording is in `check` in `site.ts`. Run `npm test` after changing any of it.
 
+## Templates and preview links
+
+`/templates` shows the demos as starting points, from `templates` in `src/data/site.ts`. A visitor types their business name and every demo opens with it (`?for=Sharma+Sweets&city=Lucknow`). Each demo's `PreviewFor` component swaps the made-up name and leaves its "this is a demo" lines alone.
+
+`/make-link` is private: noindex, not in the sitemap and a 404 in the copy for bids. Type a business, pick a demo and it writes the preview link and a first WhatsApp message that says the details are made up. See `../guides/OUTREACH_PLAYBOOK.md` for how to use it.
+
 ## Copy for freelance sites
 
 Upwork and others don't allow contact details before a contract. Building with `NEXT_PUBLIC_FOR_BIDS=1` leaves out the phone number, email, prices and contact form, hides the site from search engines, and opens the demos with `?plain`, which hides their contact links. It's published at https://work.headscratch.in, a second Vercel project called `headscratch-work`.

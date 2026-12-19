@@ -14,6 +14,9 @@ export function Work() {
         <div className="mt-5">
           <AudienceLinks label={site.audiencePage.pick} dark />
         </div>
+        <Link href="/templates" className="mt-2 inline-block py-2 font-semibold underline decoration-2 underline-offset-4 hover:text-marker">
+          {work.templatesLink}
+        </Link>
         <div className="mt-12 sm:mt-14">
           <ProjectCard project={first} large />
         </div>
